@@ -1,0 +1,977 @@
+/*******************************************************************************
+ * Unified Physical Multi-Agent Decision Making Theme for All Jekyll Subpages
+ * Matches homepage dual theme: Obsidian Telemetry (dark) <-> Editorial Paper (light)
+ ******************************************************************************/
+
+:root {
+  --font-serif: 'Instrument Serif', 'Newsreader', 'Georgia', 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Editorial Paper (Light) */
+  --global-bg-color: #fbfaf6;
+  --global-card-bg-color: rgba(255, 255, 255, 0.86);
+  --global-text-color: #151921;
+  --global-text-color-light: #5a6270;
+  --global-theme-color: #2257e6;
+  --global-hover-color: #2257e6;
+  --global-hover-text-color: #ffffff;
+  --global-divider-color: rgba(21, 25, 33, 0.12);
+  --global-code-bg-color: rgba(34, 87, 230, 0.06);
+  --global-footer-bg-color: rgba(251, 250, 246, 0.88);
+  --global-footer-text-color: #5a6270;
+  --global-footer-link-color: #2257e6;
+
+  --u-ink-secondary: #2e3542;
+  --u-elevated: rgba(243, 241, 234, 0.86);
+  --u-glass: rgba(251, 250, 246, 0.86);
+  --u-border-strong: rgba(21, 25, 33, 0.18);
+  --u-accent-soft: rgba(34, 87, 230, 0.09);
+  --u-accent-border: rgba(34, 87, 230, 0.28);
+  --u-emerald: #0c8a62;
+  --u-emerald-soft: rgba(12, 138, 98, 0.09);
+  --u-emerald-border: rgba(12, 138, 98, 0.28);
+  --u-violet: #7644e0;
+  --u-violet-soft: rgba(118, 68, 224, 0.09);
+  --u-violet-border: rgba(118, 68, 224, 0.28);
+  --u-shadow: 0 18px 46px rgba(24, 30, 44, 0.08);
+  --u-glow: radial-gradient(ellipse 65% 50% at 78% 12%, rgba(34, 87, 230, 0.06), transparent 72%),
+            radial-gradient(ellipse 40% 35% at 14% 20%, rgba(118, 68, 224, 0.035), transparent 70%);
+}
+
+html[data-theme="dark"] {
+  /* Obsidian Telemetry (Dark) */
+  --global-bg-color: #070b13;
+  --global-card-bg-color: rgba(16, 25, 42, 0.84);
+  --global-text-color: #f1f3f6;
+  --global-text-color-light: #8d9bb0;
+  --global-theme-color: #528eff;
+  --global-hover-color: #528eff;
+  --global-hover-text-color: #ffffff;
+  --global-divider-color: rgba(148, 163, 184, 0.16);
+  --global-code-bg-color: rgba(82, 142, 255, 0.12);
+  --global-footer-bg-color: rgba(7, 11, 19, 0.88);
+  --global-footer-text-color: #8694a8;
+  --global-footer-link-color: #528eff;
+
+  --u-ink-secondary: #c7d0dd;
+  --u-elevated: rgba(14, 21, 35, 0.86);
+  --u-glass: rgba(7, 11, 19, 0.82);
+  --u-border-strong: rgba(148, 163, 184, 0.25);
+  --u-accent-soft: rgba(82, 142, 255, 0.14);
+  --u-accent-border: rgba(82, 142, 255, 0.38);
+  --u-emerald: #19c38d;
+  --u-emerald-soft: rgba(25, 195, 141, 0.14);
+  --u-emerald-border: rgba(25, 195, 141, 0.36);
+  --u-violet: #a77bff;
+  --u-violet-soft: rgba(167, 123, 255, 0.14);
+  --u-violet-border: rgba(167, 123, 255, 0.36);
+  --u-shadow: 0 24px 64px rgba(0, 0, 0, 0.44);
+  --u-glow: radial-gradient(ellipse 65% 50% at 78% 12%, rgba(82, 142, 255, 0.12), transparent 72%),
+            radial-gradient(ellipse 40% 35% at 14% 20%, rgba(167, 123, 255, 0.06), transparent 70%);
+}
+
+body {
+  font-family: var(--font-sans) !important;
+  background-color: var(--global-bg-color) !important;
+  background-image: var(--u-glow);
+  background-attachment: fixed;
+  color: var(--global-text-color) !important;
+  padding-top: 78px !important;
+  padding-bottom: 0 !important;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#bg-field {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+header,
+div[role="main"],
+.post.distill,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+div[role="main"] {
+  flex: 1 0 auto;
+  max-width: 1140px !important;
+  margin-top: 2rem !important;
+  margin-bottom: 4rem !important;
+}
+
+/* Keep scroll progress bar neatly beneath the 64px masthead */
+progress,
+.progress-container {
+  top: 64px !important;
+  z-index: 1031 !important;
+}
+
+/* Unified Sticky Frosted Masthead */
+.navbar.unified-mast {
+  background: var(--u-glass) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--global-divider-color) !important;
+  box-shadow: none !important;
+  padding: 0.65rem 0 !important;
+  min-height: 64px;
+
+  .container {
+    max-width: 1140px !important;
+  }
+
+  .navbar-brand.unified-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-sans);
+    font-weight: 600 !important;
+    font-size: 16.5px;
+    letter-spacing: -0.02em;
+    color: var(--global-text-color) !important;
+    padding: 0;
+    margin-right: 1.5rem;
+
+    &:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: radial-gradient(circle at 50% 42%, var(--u-accent-soft), var(--global-card-bg-color));
+      border: 1px solid var(--u-border-strong);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 2px 2px 0;
+      transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), border-color 0.2s ease;
+
+      img {
+        width: 34px;
+        height: 34px;
+        object-fit: cover;
+        display: block;
+      }
+    }
+
+    &:hover .brand-mark {
+      transform: rotate(-7deg) scale(1.06);
+      border-color: var(--u-accent-border);
+    }
+
+    .brand-zh {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--global-text-color-light);
+      margin-left: 2px;
+    }
+  }
+
+  .navbar-toggler {
+    border: 1px solid var(--u-border-strong);
+    border-radius: 8px;
+    padding: 6px 8px;
+
+    .icon-bar {
+      background-color: var(--global-text-color) !important;
+    }
+  }
+
+  .navbar-nav {
+    align-items: center;
+    gap: 0.2rem;
+
+    .nav-item .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--global-text-color-light) !important;
+      padding: 0.45rem 0.68rem !important;
+      border-radius: 8px;
+      text-transform: capitalize;
+      transition: color 0.16s ease, background-color 0.16s ease;
+
+      &:hover {
+        color: var(--global-text-color) !important;
+        background: var(--u-accent-soft);
+        text-decoration: none;
+      }
+    }
+
+    .nav-item.active .nav-link {
+      color: var(--global-theme-color) !important;
+      font-weight: 600 !important;
+    }
+
+    .nav-item .recruiting-nav {
+      margin-left: 0.35rem;
+      padding: 0.32rem 0.8rem !important;
+      border-radius: 999px;
+      border: 1px solid var(--u-emerald-border);
+      background: var(--u-emerald-soft);
+      color: var(--u-emerald) !important;
+      font-size: 12.5px;
+      font-weight: 600;
+
+      &:hover {
+        background: var(--u-emerald);
+        color: #051610 !important;
+      }
+    }
+  }
+}
+
+/* Override _base.scss #light-toggle specificity cleanly */
+#light-toggle.unified-theme-btn {
+  margin-left: 0.45rem;
+  height: 32px;
+  padding: 0 11px !important;
+  border-radius: 999px;
+  border: 1px solid var(--u-border-strong) !important;
+  background: var(--global-card-bg-color) !important;
+  color: var(--global-text-color) !important;
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+
+  &:hover {
+    border-color: var(--u-accent-border) !important;
+    color: var(--global-theme-color) !important;
+  }
+
+  .theme-svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+  }
+
+  /* Light/Paper mode: show Moon icon ("Dark") */
+  .theme-svg-sun { display: none; }
+  .theme-svg-moon { display: block; }
+}
+
+/* Dark mode: show Sun icon ("Paper") */
+html[data-theme="dark"] #light-toggle.unified-theme-btn {
+  .theme-svg-sun { display: block; }
+  .theme-svg-moon { display: none; }
+}
+
+/* Editorial Page Titles across all subpages */
+.post-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--global-divider-color);
+
+  .post-title {
+    font-family: var(--font-serif) !important;
+    font-weight: 400 !important;
+    font-size: clamp(2.2rem, 3.6vw, 3.2rem) !important;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.5rem;
+  }
+
+  .post-description,
+  .desc {
+    color: var(--global-text-color-light) !important;
+    font-size: 1rem;
+    line-height: 1.65;
+    margin-bottom: 0;
+  }
+}
+
+/* Global Tables, Blockquotes, Code & Callouts (Dark & Paper Safe) */
+table.table,
+table.table-dark {
+  background-color: transparent !important;
+  color: var(--global-text-color) !important;
+
+  th,
+  td {
+    background-color: transparent !important;
+    border-color: var(--global-divider-color) !important;
+    color: var(--global-text-color) !important;
+  }
+}
+
+blockquote {
+  background: var(--global-card-bg-color) !important;
+  border-left: 3px solid var(--global-theme-color) !important;
+  border-radius: 0 12px 12px 0;
+  padding: 1rem 1.25rem !important;
+  font-size: 1rem !important;
+  color: var(--u-ink-secondary) !important;
+}
+
+pre,
+code {
+  font-family: var(--font-mono) !important;
+}
+
+pre {
+  border: 1px solid var(--global-divider-color);
+  border-radius: 10px !important;
+  padding: 0.9rem 1.1rem !important;
+}
+
+.archive-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.2rem;
+  margin-bottom: 1.75rem;
+  border-radius: 14px;
+  border: 1px solid var(--u-accent-border);
+  background: var(--global-card-bg-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.93rem;
+  color: var(--u-ink-secondary);
+
+  a {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--global-theme-color);
+  }
+}
+
+/* People Page (/people/) Unified Glass Cards */
+.students {
+  .students-intro {
+    font-size: 0.98rem;
+    line-height: 1.68;
+    color: var(--global-text-color-light);
+    margin-bottom: 2rem;
+  }
+
+  .student-group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--global-divider-color);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.35rem;
+
+    h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+      border-bottom: 0 !important;
+      padding-bottom: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    .student-count {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--global-theme-color);
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--u-accent-soft);
+      border: 1px solid var(--u-accent-border);
+    }
+  }
+
+  .student-group > h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
+    border-bottom: 1px solid var(--global-divider-color);
+    padding-bottom: 0.55rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .student-grid {
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .student-card {
+    background: var(--global-card-bg-color) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--u-border-strong) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--u-shadow);
+
+    &:hover {
+      border-color: var(--u-accent-border) !important;
+      transform: translateY(-3px);
+    }
+
+    .student-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--u-accent-soft);
+      color: var(--global-theme-color);
+      margin-right: 4px;
+    }
+
+    .student-homepage {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--global-theme-color);
+    }
+  }
+}
+
+/* News Page (/news/) & Archive Pages (/blog/tag|year|category/) Unified Frosted Timeline Card */
+.news,
+.archive {
+  .table-responsive {
+    border-radius: 16px;
+    border: 1px solid var(--u-border-strong);
+    background: var(--global-card-bg-color);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    overflow: hidden;
+  }
+
+  table.table {
+    margin-bottom: 0 !important;
+    background: transparent !important;
+
+    tr {
+      border-bottom: 1px solid var(--global-divider-color);
+      &:last-child { border-bottom: 0; }
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--global-theme-color) !important;
+      padding: 1rem 1.25rem !important;
+      white-space: nowrap;
+      vertical-align: top;
+      width: 140px;
+    }
+
+    td {
+      padding: 1rem 1.25rem 1rem 0.5rem !important;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--u-ink-secondary) !important;
+
+      img {
+        border-radius: 12px;
+        border: 1px solid var(--global-divider-color);
+      }
+
+      figcaption {
+        color: var(--global-text-color-light) !important;
+      }
+    }
+  }
+}
+
+/* Publications (/publications/) Unified Cards */
+.publications {
+  h2.bibliography {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--global-theme-color) !important;
+    border-top: 1px solid var(--global-divider-color);
+    padding-top: 1rem;
+    margin-top: 2rem;
+    text-align: left !important;
+  }
+
+  ol.bibliography li {
+    padding: 1.2rem 1.35rem;
+    margin-bottom: 0.9rem;
+    border-radius: 14px;
+    border: 1px solid var(--u-border-strong);
+    background: var(--global-card-bg-color);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: border-color 0.18s ease;
+
+    &:hover {
+      border-color: var(--u-accent-border);
+    }
+
+    .title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 0.25rem;
+    }
+
+    .author,
+    .periodical {
+      font-size: 0.9rem;
+      color: var(--global-text-color-light);
+    }
+
+    .abbr abbr {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      border-radius: 999px;
+      padding: 0.25rem 0.65rem;
+      background-color: var(--u-accent-soft) !important;
+      color: var(--global-theme-color) !important;
+      border: 1px solid var(--u-accent-border);
+      box-shadow: none !important;
+
+      a {
+        color: var(--global-theme-color) !important;
+      }
+    }
+
+    .links a.btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      border-radius: 7px;
+      border: 1px solid var(--u-border-strong) !important;
+      background: var(--u-elevated);
+      color: var(--global-text-color) !important;
+      box-shadow: none !important;
+
+      &:hover {
+        border-color: var(--global-theme-color) !important;
+        color: var(--global-theme-color) !important;
+      }
+    }
+
+    .badges span {
+      color: var(--global-text-color-light) !important;
+    }
+
+    div.abstract.hidden.open,
+    div.bibtex.hidden.open {
+      margin-top: 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--u-border-strong) !important;
+      background: var(--u-elevated);
+      padding: 0.75rem 1rem;
+    }
+  }
+}
+
+/* Projects (/projects/) Unified Glass Cards & Readable Category Headers */
+.projects {
+  h2.category {
+    font-family: var(--font-serif) !important;
+    font-weight: 400 !important;
+    font-size: 1.9rem !important;
+    letter-spacing: -0.02em;
+    text-transform: capitalize;
+    text-align: left !important;
+    color: var(--global-text-color) !important;
+    border-bottom: 1px solid var(--global-divider-color) !important;
+    padding-bottom: 0.55rem;
+    margin-top: 2.25rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .card {
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .card-text {
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: var(--global-text-color-light);
+    }
+
+    .gh-icon {
+      color: var(--global-text-color-light);
+      &:hover { color: var(--global-theme-color); }
+    }
+  }
+}
+
+/* Paper Archive (/paper/ and /paper/ly26p1/) Unified Editorial & Glass Styling */
+.paper-archive-intro {
+  border-left: 3px solid var(--global-theme-color);
+  background: var(--global-card-bg-color);
+  border-radius: 0 14px 14px 0;
+  padding: 1rem 1.25rem !important;
+  margin-bottom: 1.75rem;
+  color: var(--u-ink-secondary);
+}
+
+.paper-archive-item {
+  border: 1px solid var(--u-border-strong) !important;
+  border-radius: 16px;
+  background: var(--global-card-bg-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 1.5rem 1.65rem !important;
+  margin-bottom: 1.15rem;
+  transition: border-color 0.18s ease;
+
+  &:hover {
+    border-color: var(--u-accent-border) !important;
+  }
+
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.7rem !important;
+  }
+
+  .paper-archive-meta {
+    font-family: var(--font-mono);
+    color: var(--global-theme-color) !important;
+  }
+}
+
+.paper-record {
+  .paper-archive-kicker {
+    font-family: var(--font-mono);
+    color: var(--global-theme-color);
+  }
+
+  h1 {
+    font-family: var(--font-serif) !important;
+    font-weight: 400 !important;
+  }
+
+  .paper-section h2 {
+    font-family: var(--font-serif) !important;
+    font-weight: 400 !important;
+    font-size: 1.75rem !important;
+  }
+
+  .paper-status {
+    font-family: var(--font-mono);
+    background: var(--u-accent-soft) !important;
+    color: var(--global-theme-color) !important;
+    border: 1px solid var(--u-accent-border);
+  }
+}
+
+.paper-actions {
+  .btn-primary {
+    background-color: var(--global-theme-color) !important;
+    border-color: var(--global-theme-color) !important;
+    color: #ffffff !important;
+    border-radius: 999px;
+    padding: 0.42rem 1rem;
+    box-shadow: none !important;
+    text-transform: none;
+    font-weight: 550;
+  }
+
+  .btn-outline-primary {
+    background-color: var(--global-card-bg-color) !important;
+    border: 1px solid var(--u-border-strong) !important;
+    color: var(--global-text-color) !important;
+    border-radius: 999px;
+    padding: 0.42rem 1rem;
+    box-shadow: none !important;
+    text-transform: none;
+    font-weight: 500;
+
+    &:hover {
+      border-color: var(--global-theme-color) !important;
+      color: var(--global-theme-color) !important;
+    }
+  }
+}
+
+/* Teaching Page (/teaching/) Unified Frosted Course Card */
+.teaching-card {
+  padding: 1.6rem 1.85rem;
+  border-radius: 16px;
+  border: 1px solid var(--u-border-strong);
+  background: var(--global-card-bg-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--u-shadow);
+
+  .teaching-term {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--global-theme-color);
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--u-accent-soft);
+    border: 1px solid var(--u-accent-border);
+    margin-bottom: 0.85rem;
+  }
+
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.85rem;
+    margin: 0 0 0.45rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--global-text-color-light);
+    font-size: 0.98rem;
+  }
+}
+
+/* Cards, Blog Index (/blog/), Tags & Pagination */
+.card {
+  background-color: var(--global-card-bg-color) !important;
+  border: 1px solid var(--u-border-strong) !important;
+  border-radius: 16px !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: none !important;
+
+  &:hover {
+    border-color: var(--u-accent-border) !important;
+  }
+}
+
+.tag-category-list {
+  border-bottom: 1px solid var(--global-divider-color);
+  padding: 0.5rem 0 1.25rem !important;
+  margin-bottom: 1.75rem;
+  text-align: left !important;
+
+  ul {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-start !important;
+
+    p {
+      display: none !important;
+    }
+
+    li {
+      padding: 0 !important;
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--u-border-strong);
+        background: var(--global-card-bg-color);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--u-ink-secondary);
+        transition: border-color 0.16s ease, color 0.16s ease;
+
+        &:hover {
+          border-color: var(--u-accent-border);
+          color: var(--global-theme-color);
+          text-decoration: none;
+        }
+      }
+    }
+  }
+}
+
+.post-list li {
+  padding: 1.45rem 1.65rem !important;
+  margin-bottom: 1rem;
+  border-radius: 16px;
+  border: 1px solid var(--u-border-strong) !important;
+  background: var(--global-card-bg-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.18s ease;
+
+  &:hover {
+    border-color: var(--u-accent-border) !important;
+  }
+
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.65rem;
+    margin-bottom: 0.45rem;
+  }
+}
+
+.pagination {
+  gap: 0.4rem;
+
+  .page-item .page-link {
+    background-color: var(--global-card-bg-color) !important;
+    border: 1px solid var(--u-border-strong) !important;
+    color: var(--global-text-color) !important;
+    border-radius: 10px !important;
+    font-size: 0.9rem;
+
+    &:hover {
+      border-color: var(--u-accent-border) !important;
+      color: var(--global-theme-color) !important;
+    }
+  }
+
+  .page-item.disabled .page-link {
+    opacity: 0.45;
+  }
+
+  .page-item.active .page-link {
+    background-color: var(--global-theme-color) !important;
+    border-color: var(--global-theme-color) !important;
+    color: #ffffff !important;
+  }
+}
+
+/* CV Page (/cv/) Unified Badges & Typography */
+.cv {
+  .card {
+    padding: 1.4rem 1.6rem !important;
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-weight: 400 !important;
+      font-size: 1.7rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .list-group-item {
+      background-color: transparent !important;
+      border-color: var(--global-divider-color) !important;
+
+      .badge {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        border-radius: 999px;
+        padding: 0.3rem 0.65rem;
+        background-color: var(--u-accent-soft) !important;
+        color: var(--global-theme-color) !important;
+        border: 1px solid var(--u-accent-border);
+      }
+    }
+  }
+}
+
+/* About Page (/about/) Profile Frame */
+.profile {
+  .more-info {
+    margin-top: 0.85rem;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--u-border-strong);
+    background: var(--global-card-bg-color);
+    font-family: var(--font-mono) !important;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--global-text-color-light);
+
+    p {
+      display: block !important;
+      margin-bottom: 0.25rem !important;
+      &:last-child { margin-bottom: 0 !important; }
+    }
+  }
+}
+
+/* Unified Footer */
+footer.unified-footer {
+  position: relative !important;
+  background: var(--global-footer-bg-color) !important;
+  border-top: 1px solid var(--global-divider-color) !important;
+  padding: 1.5rem 0 2rem !important;
+  margin-top: auto !important;
+  font-size: 13px !important;
+  color: var(--global-footer-text-color) !important;
+
+  .container {
+    max-width: 1140px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--global-footer-text-color);
+
+    img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+  }
+
+  .footer-meta {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--global-text-color-light);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .navbar.unified-mast .navbar-collapse {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 14px;
+    border: 1px solid var(--u-border-strong);
+    background: var(--global-card-bg-color);
+  }
+
+  .navbar.unified-mast .navbar-nav {
+    align-items: flex-end;
+    gap: 0.35rem;
+  }
+
+  .news table.table th,
+  .archive table.table th {
+    width: auto;
+    padding: 0.85rem 0.9rem !important;
+  }
+}
+
+.news table.table tr {
+  scroll-margin-top: 84px;
+}
+
+.news table.table tr:target {
+  background: var(--u-accent-soft);
+}

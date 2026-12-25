@@ -17,6 +17,7 @@
 
   <!-- Body -->
   <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+    <canvas id="bg-field" aria-hidden="true"></canvas>
     <!-- Header -->
     {% include header.liquid %}
 
@@ -74,5 +75,6 @@
     {% include scripts/back_to_top.liquid %}
     {% include scripts/search.liquid %}
     <script src="{{ '/assets/js/shortcut-key.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/js/bg-field.js' | relative_url | bust_file_cache }}"></script>
   </body>
 </html>

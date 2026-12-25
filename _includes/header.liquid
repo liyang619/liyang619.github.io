@@ -1,29 +1,12 @@
 <header>
-  <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+  <!-- Unified Frosted Masthead matching Homepage -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-md fixed-top unified-mast" role="navigation">
     <div class="container">
-      {% if page.permalink != '/' %}
-        <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
-          {% if site.title == 'blank' %}
-            {% if site.first_name %}
-              <span class="font-weight-bold">
-                {{- site.first_name -}}
-              </span>
-            {% endif %}
-            {% if site.middle_name %}
-              {{- site.middle_name -}}
-            {% endif %}
-            {% if site.last_name %}
-              {{- site.last_name -}}
-            {% endif %}
-          {% else %}
-            {{- site.title -}}
-          {% endif %}
-        </a>
-      {% elsif site.enable_navbar_social %}
-        <!-- Social Icons -->
-        <div class="navbar-brand social">{% include social.liquid %}</div>
-      {% endif %}
+      <a class="navbar-brand unified-brand" href="{{ '/' | relative_url }}">
+        <span class="brand-mark"><img src="{{ '/assets/img/sheep-emblem.png' | relative_url }}" alt="Yang Li Logo"></span>
+        <span>Yang Li <span class="brand-zh" lang="zh">李阳</span></span>
+      </a>
+
       <!-- Navbar Toggle -->
       <button
         class="navbar-toggler collapsed ml-auto"
@@ -40,88 +23,52 @@
         <span class="icon-bar bottom-bar"></span>
       </button>
 
+      {% assign is_news_active = false %}
+      {% if page.permalink == '/news/' or page.url contains '/news/' or page.collection == 'news' %}
+        {% assign is_news_active = true %}
+      {% endif %}
+
+      {% assign is_pub_active = false %}
+      {% if page.permalink == '/publications/' or page.url contains '/publications/' or page.url contains '/paper/' or page.collection == 'papers' %}
+        {% assign is_pub_active = true %}
+      {% endif %}
+
+      {% assign is_blog_active = false %}
+      {% if page.url contains '/blog/' or page.url contains '/wm-tutorial/' %}
+        {% assign is_blog_active = true %}
+      {% elsif page.layout == 'post' and page.collection != 'news' %}
+        {% assign is_blog_active = true %}
+      {% endif %}
+
       <div class="collapse navbar-collapse text-right" id="navbarNav">
         <ul class="navbar-nav ml-auto flex-nowrap">
-          {% for page in site.pages %}
-            {% if page.permalink == '/' %} {% assign about_title = page.title %} {% endif %}
-          {% endfor %}
-
-          <!-- About -->
           <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/' | relative_url }}">
-              {{- about_title }}
-              {% if page.permalink == '/' %}
-                <span class="sr-only">(current)</span>
-              {% endif %}
-            </a>
+            <a class="nav-link" href="{{ '/' | relative_url }}">Home</a>
           </li>
-
-          <!-- Other pages -->
-          {% assign sorted_pages = site.pages | sort: 'nav_order' %}
-          {% for p in sorted_pages %}
-            {% if p.nav and p.autogen == null %}
-              {% if p.dropdown %}
-                {% assign has_active_child = false %}
-                {% for child in p.children %}
-                  {% if page.title == child.title %}
-                    {% assign has_active_child = true %}
-                  {% endif %}
-                {% endfor %}
-                <li class="nav-item dropdown {% if page.title == p.title or has_active_child %}active{% endif %}">
-                  <a
-                    class="nav-link dropdown-toggle"
-                    href="#"
-                    id="navbarDropdown"
-                    role="button"
-                    data-toggle="dropdown"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                  >
-                    {{- p.title }}
-                    {% if page.title == p.title or has_active_child %}
-                      <span class="sr-only">(current)</span>
-                    {% endif %}
-                  </a>
-                  <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
-                    {% for child in p.children %}
-                      {% if child.title == 'divider' %}
-                        <div class="dropdown-divider"></div>
-                      {% else %}
-                        <a class="dropdown-item {% if page.title == child.title %}active{% endif %}" href="{{ child.permalink | relative_url }}">
-                          {{- child.title -}}
-                        </a>
-                      {% endif %}
-                    {% endfor %}
-                  </div>
-                </li>
-              {% else %}
-                <li class="nav-item {% if page.url contains p.permalink %}active{% endif %}">
-                  {% if p.permalink contains '/blog/' %}{% assign url = '/blog/' %} {% else %}{% assign url = p.url %}{% endif %}
-                  <a class="nav-link" href="{{ url | relative_url }}">
-                    {{- p.title }}
-                    {% if page.url contains p.url %}
-                      <span class="sr-only">(current)</span>
-                    {% endif %}
-                  </a>
-                </li>
-              {% endif %}
-            {% endif %}
-          {% endfor %}
-          {% if site.search_enabled %}
-            <!-- Search -->
-            <li class="nav-item">
-              <button id="search-toggle" title="Search" onclick="openSearchModal()">
-                <span class="nav-link">ctrl k <i class="ti ti-search"></i></span>
-              </button>
-            </li>
-          {% endif %}
+          <li class="nav-item {% if is_news_active %}active{% endif %}">
+            <a class="nav-link" href="{{ '/news/' | relative_url }}">News</a>
+          </li>
+          <li class="nav-item {% if is_pub_active %}active{% endif %}">
+            <a class="nav-link" href="{{ '/publications/' | relative_url }}">Publications</a>
+          </li>
+          <li class="nav-item {% if page.permalink == '/people/' or page.url contains '/people/' %}active{% endif %}">
+            <a class="nav-link" href="{{ '/people/' | relative_url }}">People</a>
+          </li>
+          <li class="nav-item {% if page.permalink == '/teaching/' or page.url contains '/teaching/' %}active{% endif %}">
+            <a class="nav-link" href="{{ '/teaching/' | relative_url }}">Teaching</a>
+          </li>
+          <li class="nav-item {% if is_blog_active %}active{% endif %}">
+            <a class="nav-link" href="{{ '/blog/' | relative_url }}">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link recruiting-nav" href="{{ '/#join-us' | relative_url }}">● Recruiting</a>
+          </li>
           {% if site.enable_darkmode %}
-            <!-- Toogle theme mode -->
-            <li class="toggle-container">
-              <button id="light-toggle" title="Change theme">
-                <i class="ti ti-sun-moon" id="light-toggle-system"></i>
-                <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
-                <i class="ti ti-sun-filled" id="light-toggle-light"></i>
+            <li class="nav-item">
+              <button id="light-toggle" class="unified-theme-btn" type="button" title="Toggle Obsidian Dark / Editorial Paper theme">
+                <svg class="theme-svg theme-svg-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+                <svg class="theme-svg theme-svg-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+                <span id="unified-theme-label">Paper</span>
               </button>
             </li>
           {% endif %}
@@ -129,12 +76,4 @@
       </div>
     </div>
   </nav>
-  {% if site.enable_progressbar %}
-    <!-- Scrolling Progress Bar -->
-    <progress id="progress" value="0">
-      <div class="progress-container">
-        <span class="progress-bar"></span>
-      </div>
-    </progress>
-  {% endif %}
 </header>

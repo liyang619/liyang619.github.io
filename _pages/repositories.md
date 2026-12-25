@@ -1,10 +1,10 @@
 ---
 layout: page
 permalink: /repositories/
-title: repositories
-description:
+title: Repositories
+description: Open-source codebases, benchmarks, and multi-agent research platforms.
 nav: false
-nav_order: 4
+nav_order: 8
 ---
 
 ## GitHub users

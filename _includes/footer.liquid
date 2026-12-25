@@ -1,31 +1,9 @@
-{% if site.footer_fixed %}
-  <footer class="fixed-bottom" role="contentinfo">
-    <div class="container mt-0">
-      &copy; Copyright {{ site.time | date: '%Y' }}
-      {{ site.first_name }}
-      {{ site.middle_name }}
-      {{ site.last_name }}. {{ site.footer_text }}
-      {% if site.impressum_path %}
-        <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
-      {% endif %}
-      {% if site.last_updated %}
-        Last updated: {{ 'now' | date: '%B %d, %Y' }}.
-      {% endif %}
-    </div>
-  </footer>
-{% else %}
-  <footer class="sticky-bottom mt-5" role="contentinfo">
-    <div class="container">
-      &copy; Copyright {{ site.time | date: '%Y' }}
-      {{ site.first_name }}
-      {{ site.middle_name }}
-      {{ site.last_name }}. {{ site.footer_text }}
-      {% if site.impressum_path %}
-        <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
-      {% endif %}
-      {% if site.last_updated %}
-        Last updated: {{ 'now' | date: '%B %d, %Y' }}.
-      {% endif %}
-    </div>
-  </footer>
-{% endif %}
+<footer class="unified-footer" role="contentinfo">
+  <div class="container">
+    <span class="footer-brand">
+      <img src="{{ '/assets/img/sheep-logo.png' | relative_url }}" width="28" height="28" alt="Yang Li Logo">
+      <span>&copy; {{ site.time | date: '%Y' }} Yang Li <span lang="zh">李阳</span> &middot; Shanghai Jiao Tong University</span>
+    </span>
+    <span class="footer-meta">Physical Multi-Agent Decision Making &middot; Obsidian / Paper Dual Theme</span>
+  </div>
+</footer>

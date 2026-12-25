@@ -65,6 +65,7 @@
   </d-front-matter>
 
   <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+    <canvas id="bg-field" aria-hidden="true"></canvas>
     <!-- Header -->
     {% include header.liquid %}
 
@@ -122,5 +123,6 @@
     {% include scripts/analytics.liquid %}
     {% include scripts/progressBar.liquid %}
     {% include scripts/back_to_top.liquid %}
+    <script defer src="{{ '/assets/js/bg-field.js' | relative_url | bust_file_cache }}"></script>
   </body>
 </html>

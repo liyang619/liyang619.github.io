@@ -9,12 +9,12 @@ last_name: Li
 email: yang.li.cs@sjtu.edu.cn
 lab_email: yang.li.cs@outlook.com
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Tenure-Track Assistant Professor at the John Hopcroft Center for Computer Science, Shanghai Jiao Tong University, and Advisor to the Physical Intelligence Center at Shanghai AI Laboratory. Research interests include embodied AI, multi-agent learning, multi-robot systems, and AI for science.
+  Tenure-Track Assistant Professor at the John Hopcroft Center, School of Computer Science, Shanghai Jiao Tong University, and Joint Researcher at the Physical Intelligence Center, Shanghai AI Laboratory. Research focuses on Physical Multi-Agent Decision Making.
 footer_text: >
   Thanks for your visit!!!
 keywords: Yang Li, Shanghai Jiao Tong University, John Hopcroft Center, Embodied AI, Multi-Agent Learning, Multi-Robot Systems, Open Teaming, AI for Science, AI4Science, AI4Fusion, Robotics, Reinforcement Learning
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: nu01055.png # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: sheep-emblem.png # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
 url: https://liyang.page # the base hostname & protocol for your site
 baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
@@ -182,7 +182,7 @@ collections:
     output: true
     permalink: /news/:path/
   projects:
-    output: true
+    output: false
     permalink: /projects/:path/
   papers:
     output: true
@@ -216,8 +216,10 @@ kramdown:
       start_line: 1
 
 # Includes & excludes
-include: ["_pages/about.md", "_pages/news.md", "_pages/publications.md", "_pages/paper-archive.md", "_pages/projects.md", "_pages/blog.md", "_pages/teaching.md", "_pages/profiles.md"]
+include: ["_pages/about.md", "_pages/news.md", "_pages/publications.md", "_pages/paper-archive.md", "_pages/blog.md", "_pages/teaching.md", "_pages/profiles.md"]
 exclude:
+  - _preview/
+  - homepage-template/
   - bin/
   - CONTRIBUTING.md
   - CUSTOMIZE.md
@@ -274,7 +276,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt", "assets/js/search/*.js"]
+  exclude: ["robots.txt", "assets/js/search/*.js", "assets/home/app.js"]
   uglifier_args:
     harmony: true
 

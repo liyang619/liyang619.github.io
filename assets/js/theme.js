@@ -1,20 +1,20 @@
 // Has to be in the head tag, otherwise a flicker effect will occur.
 
-// Toggle through light, dark, and system theme settings.
+// Toggle cleanly between dark (Obsidian Telemetry) and light (Editorial Paper)
 let toggleThemeSetting = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
-    setThemeSetting("light");
-  } else if (themeSetting == "light") {
-    setThemeSetting("dark");
-  } else {
-    setThemeSetting("system");
-  }
+  let current = determineComputedTheme();
+  setThemeSetting(current === "dark" ? "light" : "dark");
 };
 
-// Change the theme setting and apply the theme.
+let syncThemeLabel = (theme) => {
+  const labelEl = document.getElementById("unified-theme-label");
+  if (labelEl) labelEl.textContent = theme === "dark" ? "Paper" : "Dark";
+};
+
+// Change the theme setting and apply the theme, syncing with homepage storage key.
 let setThemeSetting = (themeSetting) => {
   localStorage.setItem("theme", themeSetting);
+  localStorage.setItem("physicalma-theme", themeSetting === "light" ? "paper" : "dark");
 
   document.documentElement.setAttribute("data-theme-setting", themeSetting);
 
@@ -51,6 +51,7 @@ let applyTheme = () => {
   }
 
   document.documentElement.setAttribute("data-theme", theme);
+  syncThemeLabel(theme);
 
   // Add class to tables.
   let tables = document.getElementsByTagName("table");
@@ -78,18 +79,21 @@ let applyTheme = () => {
   // Updates the background of medium-zoom overlay.
   if (typeof medium_zoom !== "undefined") {
     medium_zoom.update({
-      background: getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color") + "ee", // + 'ee' for trasparency.
+      background: getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color") + "ee",
     });
   }
 };
 
 let setHighlight = (theme) => {
+  const lightEl = document.getElementById("highlight_theme_light");
+  const darkEl = document.getElementById("highlight_theme_dark");
+  if (!lightEl || !darkEl) return;
   if (theme == "dark") {
-    document.getElementById("highlight_theme_light").media = "none";
-    document.getElementById("highlight_theme_dark").media = "";
+    lightEl.media = "none";
+    darkEl.media = "";
   } else {
-    document.getElementById("highlight_theme_dark").media = "none";
-    document.getElementById("highlight_theme_light").media = "";
+    darkEl.media = "none";
+    lightEl.media = "";
   }
 };
 
@@ -123,14 +127,10 @@ let addMermaidZoom = (records, observer) => {
 
 let setMermaidTheme = (theme) => {
   if (theme == "light") {
-    // light theme name in mermaid is 'default'
-    // https://mermaid.js.org/config/theming.html#available-themes
     theme = "default";
   }
 
-  /* Re-render the SVG, based on https://github.com/cotes2020/jekyll-theme-chirpy/blob/master/_includes/mermaid.html */
   document.querySelectorAll(".mermaid").forEach((elem) => {
-    // Get the code block content from previous element, since it is the mermaid code itself as defined in Markdown, but it is hidden
     let svgCode = elem.previousSibling.childNodes[0].innerHTML;
     elem.removeAttribute("data-processed");
     elem.innerHTML = svgCode;
@@ -149,7 +149,6 @@ let setMermaidTheme = (theme) => {
 
 let setDiff2htmlTheme = (theme) => {
   document.querySelectorAll(".diff2html").forEach((elem) => {
-    // Get the code block content from previous element, since it is the diff code itself as defined in Markdown, but it is hidden
     let textData = elem.previousSibling.childNodes[0].innerHTML;
     elem.innerHTML = "";
     const configuration = { colorScheme: theme, drawFileList: true, highlight: true, matching: "lines" };
@@ -160,7 +159,6 @@ let setDiff2htmlTheme = (theme) => {
 
 let setEchartsTheme = (theme) => {
   document.querySelectorAll(".echarts").forEach((elem) => {
-    // Get the code block content from previous element, since it is the echarts code itself as defined in Markdown, but it is hidden
     let jsonData = elem.previousSibling.childNodes[0].innerHTML;
     echarts.dispose(elem);
 
@@ -176,7 +174,6 @@ let setEchartsTheme = (theme) => {
 
 let setVegaLiteTheme = (theme) => {
   document.querySelectorAll(".vega-lite").forEach((elem) => {
-    // Get the code block content from previous element, since it is the vega lite code itself as defined in Markdown, but it is hidden
     let jsonData = elem.previousSibling.childNodes[0].innerHTML;
     elem.innerHTML = "";
     if (theme === "dark") {
@@ -205,18 +202,17 @@ let transTheme = () => {
   }, 500);
 };
 
-// Determine the expected state of the theme toggle, which can be "dark", "light", or
-// "system". Default is "system".
+// Default to "dark" (Obsidian Telemetry) to match the homepage, while respecting saved preference.
 let determineThemeSetting = () => {
+  const hp = localStorage.getItem("physicalma-theme");
   let themeSetting = localStorage.getItem("theme");
+  if (!themeSetting && hp) themeSetting = hp === "paper" ? "light" : "dark";
   if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
-    themeSetting = "system";
+    themeSetting = "dark";
   }
   return themeSetting;
 };
 
-// Determine the computed theme, which can be "dark" or "light". If the theme setting is
-// "system", the computed theme is determined based on the user's system preference.
 let determineComputedTheme = () => {
   let themeSetting = determineThemeSetting();
   if (themeSetting == "system") {
@@ -236,16 +232,17 @@ let initTheme = () => {
 
   setThemeSetting(themeSetting);
 
-  // Add event listener to the theme toggle button.
+  // Sync button label & attach click listener once header is in DOM.
   document.addEventListener("DOMContentLoaded", function () {
+    syncThemeLabel(determineComputedTheme());
     const mode_toggle = document.getElementById("light-toggle");
-
-    mode_toggle.addEventListener("click", function () {
-      toggleThemeSetting();
-    });
+    if (mode_toggle) {
+      mode_toggle.addEventListener("click", function () {
+        toggleThemeSetting();
+      });
+    }
   });
 
-  // Add event listener to the system theme preference change.
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
     applyTheme();
   });

@@ -1,8 +1,8 @@
 ---
 layout: page
 permalink: /paper/
-title: paper archive
-description: Stable full-text records of research papers and manuscripts.
+title: Paper Archive
+description: Stable full-text records of research papers and manuscripts with permanent local identifiers.
 nav: false
 ---
 

@@ -2,39 +2,66 @@
   type: map
   contents:
     - name: Full Name
-      value: Yang Li
-    - name: Role
-      value: PhD Candidate
-    - name: Email
-      value: yang.li-4@manchester.ac.uk
+      value: Yang Li (李阳)
+    - name: Positions
+      value: Tenure-Track Assistant Professor, John Hopcroft Center, School of Computer Science, SJTU; Joint Researcher, Physical Intelligence Center, Shanghai AI Laboratory
+    - name: Lab Applications
+      value: yang.li.cs at outlook dot com
+    - name: Academic Email
+      value: yang.li.cs at sjtu dot edu dot cn
     - name: Languages
       value: Mandarin, English
-    - name: Summary
-      value: "A PhD Candidate studing on multi-agent learning and application of AI..."
+    - name: Research Focus
+      value: Physical Multi-Agent Decision Making — Multi-Agent Decision Foundations, Embodied Multi-Agent Interaction, and Applications in the Physical World.
+
+- title: Experience
+  type: time_table
+  contents:
+    - title: Tenure-Track Assistant Professor
+      institution: John Hopcroft Center, School of Computer Science, Shanghai Jiao Tong University
+      year: 2026.01 – Present
+      location: Shanghai, China
+    - title: Joint Researcher
+      institution: Physical Intelligence Center, Shanghai AI Laboratory
+      year: 2026.11 – Present
+      location: Shanghai, China
+      description:
+        - Lead LabOS team.
+    - title: Research Scientist
+      institution: Agent Team, Huawei London Research Center
+      year: 2025.04 – 2025.12
+      location: London, UK
+      description:
+        - Research on multi-agent decision making, zero-shot coordination, and real-world agent systems.
 
 - title: Education
   type: time_table
   contents:
-    - title: PhD
-      institution: University of Manchester, UK
-      year: 2022-Now
+    - title: Ph.D. in Computer Science
+      institution: University of Manchester
+      year: 2022.09 – 2025.06
+      location: Manchester, UK
       description:
-        - Computer Science
-        - title: Supervisor
+        - title: Supervisors
           contents:
-            - Dr. Wei Pan (main supervisor)
-            - Prof. Angelo Cangelosi (co-supervisor)
-    - title: Master
-      institution: University of Chinese Academy of Sciences, China
-      year: 2019-2022
+            - Dr. Wei Pan (Main Supervisor)
+            - Prof. Angelo Cangelosi (Co-Supervisor)
+    - title: M.Eng. in Information and Communication Engineering
+      institution: University of Chinese Academy of Sciences (Joint Training at ShanghaiTech University)
+      year: 2019.09 – 2022.06
+      location: Shanghai, China
       description:
-        - M.Sc. in Information and Communication Engineering
-        - title: Supervisor
+        - title: Supervisors
           contents:
-            - Prof. Jun Wang (main supervisor)
-            - Prof. Yang Yang (co-supervisor)
-    - title: Bachelor
-      institution: Dalian University of Technology, China
-      year: 2019-2022
-      description:
-        - B.Sc. in Digital Media Technology (School of Software)
+            - Prof. Jun Wang (Main Supervisor)
+            - Prof. Yang Yang (Co-Supervisor)
+    - title: B.Eng. in Digital Media Technology
+      institution: Dalian University of Technology
+      year: 2015.09 – 2019.06
+      location: Dalian, China
+
+- title: Selected Honors
+  type: list
+  contents:
+    - National Young Talent Program (国家级高层次青年人才计划)
+    - Shanghai High-Level Young Talent Program (上海市高层次青年人才计划)
