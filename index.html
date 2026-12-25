@@ -1,19 +1,743 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Yang Li </title> <meta name="author" content="Yang Li"> <meta name="description" content="Tenure-Track Assistant Professor at the John Hopcroft Center for Computer Science, Shanghai Jiao Tong University, and Advisor to the Physical Intelligence Center at Shanghai AI Laboratory. Research interests include embodied AI, multi-agent learning, multi-robot systems, and AI for science. "> <meta name="keywords" content="Yang Li, Shanghai Jiao Tong University, John Hopcroft Center, Embodied AI, Multi-Agent Learning, Multi-Robot Systems, Open Teaming, AI for Science, AI4Science, AI4Fusion, Robotics, Reinforcement Learning"> <meta property="og:site_name" content="Yang Li"> <meta property="og:type" content="website"> <meta property="og:title" content="Yang Li | about"> <meta property="og:url" content="https://liyang.page/"> <meta property="og:description" content="Tenure-Track Assistant Professor at the John Hopcroft Center for Computer Science, Shanghai Jiao Tong University, and Advisor to the Physical Intelligence Center at Shanghai AI Laboratory. Research interests include embodied AI, multi-agent learning, multi-robot systems, and AI for science. "> <meta property="og:image" content="assets/img/yang_bio.png"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="about"> <meta name="twitter:description" content="Tenure-Track Assistant Professor at the John Hopcroft Center for Computer Science, Shanghai Jiao Tong University, and Advisor to the Physical Intelligence Center at Shanghai AI Laboratory. Research interests include embodied AI, multi-agent learning, multi-robot systems, and AI for science. "> <meta name="twitter:image" content="assets/img/yang_bio.png"> <script type="application/ld+json">
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Yang Li 李阳 — Physical Multi-Agent Decision Making · SJTU</title>
+  <meta name="description" content="Yang Li, Tenure-Track Assistant Professor at John Hopcroft Center, School of Computer Science, Shanghai Jiao Tong University, and Joint Researcher at Shanghai AI Laboratory.">
+  <meta name="author" content="Yang Li">
+  <link rel="canonical" href="https://liyang.page/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://liyang.page/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="Yang Li 李阳 — Physical Multi-Agent Decision Making">
+  <meta property="og:description" content="Tenure-Track Assistant Professor at John Hopcroft Center, SJTU, and Joint Researcher at Physical Intelligence Center, Shanghai AI Laboratory (Lead LabOS team).">
+  <meta property="og:image" content="https://liyang.page/field/media/yang-li.jpg">
+  <script type="application/ld+json">
     {
-        "author":
-        {
-            "@type": "Person",
-            "name": "Yang Li"
-        },
-        "url": "https://liyang.page/",
-        "@type": "WebSite",
-        "description": "Tenure-Track Assistant Professor at the John Hopcroft Center for Computer Science, Shanghai Jiao Tong University, and Advisor to the Physical Intelligence Center at Shanghai AI Laboratory. Research interests include embodied AI, multi-agent learning, multi-robot systems, and AI for science.
-",
-        "headline": "about",
-        
-        "sameAs": ["https://orcid.org/0009-0002-7073-9698", "https://scholar.google.com/citations?user=msAmwaoAAAAJ", "https://github.com/liyang619", "https://www.linkedin.com/in/yang-li-1555b5292"],
-        
-        "name": "Yang Li",
-        "@context": "https://schema.org"
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Yang Li",
+      "alternateName": "李阳",
+      "url": "https://liyang.page/",
+      "image": "https://liyang.page/field/media/yang.webp",
+      "jobTitle": "Tenure-Track Assistant Professor",
+      "worksFor": {"@type": "CollegeOrUniversity", "name": "Shanghai Jiao Tong University"},
+      "sameAs": ["https://orcid.org/0009-0002-7073-9698", "https://scholar.google.com/citations?user=msAmwaoAAAAJ", "https://github.com/liyang619"]
     }
-  </script> <link rel="stylesheet" href="/assets/css/bootstrap.min.css?b05f9a0b7405d7c8c89c7465593dea81"> <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="/assets/css/academicons.min.css?dadeb9c5d1fd12bc8d37475657446863"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?53a094b51ed1d1e025731eb00d240058" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/nu01055.png?a7fd4e10a342eb5c4bc8d68de24a2fd6"> <link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e"> <link rel="canonical" href="https://liyang.page/"> <script src="/assets/js/theme.js?7b1068a1099d4262cace6933e385240d"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?46af317e693b09921dcb92261d123fbc" media="none" id="highlight_theme_dark"> <script>initTheme();</script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse text-right" id="navbarNav"> <ul class="navbar-nav ml-auto flex-nowrap"> <li class="nav-item active"> <a class="nav-link" href="/">about <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">blogs </a> </li> <li class="nav-item "> <a class="nav-link" href="/people/">people </a> </li> <li class="toggle-container"> <button id="light-toggle" title="Change theme"> <i class="ti ti-sun-moon" id="light-toggle-system"></i> <i class="ti ti-moon-filled" id="light-toggle-dark"></i> <i class="ti ti-sun-filled" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title"> <span class="font-weight-bold">Yang</span> Li </h1> <p class="desc">Tenure-Track Assistant Professor @ SJTU | Advisor @ Shanghai AI Lab | Multi-Agent Systems · Embodied AI · AI for Science</p> </header> <article> <div class="profile float-right"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/yang_bio-480.webp 480w,/assets/img/yang_bio-800.webp 800w,/assets/img/yang_bio-1400.webp 1400w," sizes="(min-width: 930px) 270.0px, (min-width: 576px) 30vw, 95vw" type="image/webp"> <img src="/assets/img/yang_bio.png?d7743920db2693c132b855798bbd8a4a" class="img-fluid z-depth-1 rounded-circle" width="100%" height="auto" alt="yang_bio.png" loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"> </source></picture> </figure> <div class="more-info"> <p>AP, John Hopcroft Center for Computer Science</p> <p>Shanghai Jiao Tong University</p> <p>Advisor, Physical Intelligence Center</p> <p>Shanghai AI Laboratory</p> <p>✉️ yang.li.cs at sjtu dot edu dot cn</p> <p>✉️ Lab: yang.li.cs at outlook dot com</p> </div> </div> <div class="clearfix"> <h2 id="about-me">About Me</h2> <p>I am a Tenure-Track Assistant Professor (长聘教轨助理教授) at the <a href="https://jhc.sjtu.edu.cn/about/overview/" rel="external nofollow noopener" target="_blank">John Hopcroft Center for Computer Science</a>, Shanghai Jiao Tong University. I also serve as an Advisor to the Physical Intelligence Center at Shanghai AI Laboratory. My research lies at the intersection of <strong>embodied AI</strong>, <strong>multi-agent systems</strong>, and <strong>AI for science</strong>. I study how embodied agents can learn to collaborate, adapt to unseen environments and teammates, and operate persistently in the physical world. My long-term goal is to build scalable and trustworthy teams of embodied agents that can reason, coordinate, and accelerate scientific discovery through autonomous experimentation.</p> <p>Before joining SJTU, I was a Research Scientist on the Agent Team at Huawei’s London Research Center. I received my Ph.D. in Computer Science from the University of Manchester, supervised by <a href="https://scholar.google.com/citations?user=GqryWPsAAAAJ&amp;hl" rel="external nofollow noopener" target="_blank">Dr. Wei Pan</a> and co-supervised by <a href="https://scholar.google.co.uk/citations?user=NyoHewcAAAAJ&amp;hl=en" rel="external nofollow noopener" target="_blank">Prof. Angelo Cangelosi</a>. I also hold an M.Eng. in Information and Communication Engineering from the University of Chinese Academy of Sciences, with joint training at <a href="https://www.shanghaitech.edu.cn/" rel="external nofollow noopener" target="_blank">ShanghaiTech University</a> under <a href="https://scholar.google.com/citations?user=wIE1tY4AAAAJ&amp;hl=en" rel="external nofollow noopener" target="_blank">Prof. Jun Wang</a> and <a href="https://scholar.google.com/citations?user=dC5WplwAAAAJ&amp;hl=zh-CN" rel="external nofollow noopener" target="_blank">Prof. Yang Yang</a>, and a B.Eng. in Digital Media Technology from Dalian University of Technology.</p> <h4 id="join-us">Join Us</h4> <p>My group at SJTU continuously welcomes highly motivated <strong>Ph.D. students, research assistants, and interns</strong>, as well as undergraduate and master’s students interested in gaining research experience. In addition, our team at the <strong>Physical Intelligence Center, Shanghai AI Laboratory</strong>, is continuously recruiting <strong>full-time researchers, engineers, and interns</strong>. Our current openings cover embodied AI, multi-agent and multi-robot systems, AI for science, AI for nuclear science, and self-driving laboratories.</p> <p>For admissions, internships, and research-assistant opportunities, please contact our lab at <strong>yang.li.cs at outlook dot com</strong>. Please include your CV, a brief description of your research interests, and your transcripts (for student applicants). You may also reach me at <strong>yang.li.cs at sjtu dot edu dot cn</strong> for academic correspondence.</p> </div> <h2> <a style="color: inherit; font-weight: bold;">News</a> </h2> <div class="news"> <div class="table-responsive" style="max-height: 60vw"> <table class="table table-sm table-borderless"> <tr> <th scope="row" style="width: 20%">Nov 18, 2026</th> <td> Our paper <a href="https://arxiv.org/abs/2608.16195" rel="external nofollow noopener" target="_blank">“RoboStriker: Latent-Space Strategic Games for Autonomous Humanoid Boxing”</a> has been accepted for publication in <strong>IEEE Robotics and Automation Letters (RA-L)</strong>. <strong>Yang Li</strong> is a co-corresponding author. <figure class="mt-2 mb-0" style="max-width: 500px;"> <img src="/assets/img/robostriker-boxing.jpg" width="1000" height="465" class="img-fluid rounded" alt="Two humanoid robots wearing red boxing gloves spar in the RoboStriker lab demonstration."> <figcaption class="small mt-1">Real-world boxing with two Unitree G1 robots. <a href="https://arxiv.org/html/2608.16195v1#S4.F3" rel="external nofollow noopener" target="_blank">Figure 3 from the paper</a>.</figcaption> </figure> </td> </tr> <tr> <th scope="row" style="width: 20%">Nov 03, 2026</th> <td> Our paper, “SOMA: Safe Open-ended Multi Agent Reinforcement Learning for Soft Landing of Launch Vehicles” (<strong>Co-first Author</strong>), has been accepted by <strong>IEEE Transactions on Aerospace and Electronic Systems (TAES)</strong>. Many thanks to all collaborators! </td> </tr> <tr> <th scope="row" style="width: 20%">Oct 24, 2026</th> <td> Join us at <strong>RLChina 2026</strong> for two events on embodied intelligence and robot learning! <br><br> <strong>November 8 (afternoon) · Forum 14: 具身智能与机器人学习 (Embodied Intelligence and Robot Learning)</strong> <br> Co-chairs: <strong>张伟楠 (Weinan Zhang)</strong> and <strong>李阳 (Yang Li)</strong>, both from Shanghai Jiao Tong University. <br> Speakers: 郭浩宇 (上海人工智能实验室), 石野 (上海科技大学、瞬适科技), <strong>赵乾佑 (Sharpa)</strong>, 班雨彤 (上海交通大学), 李永露 (上海交通大学), and 陈立 (源策未来 / Archon Robotics). <br><br> <strong>November 11 (afternoon) · RLChina Tutorial: 具身智能关键技术 (Key Technologies in Embodied Intelligence)</strong> <br> Host: <strong>李阳 (Yang Li)</strong>. Three lectures cover embodied AI foundations and the frontiers and practice of Physical Intelligence Harness: <ol> <li> <strong>具身智能导论</strong> — 竺正邦 (上海人工智能实验室)</li> <li> <strong>物理智能Harness前沿</strong> — 李阳 (上海交通大学)</li> <li> <strong>物理智能Harness实践</strong> — 朱觐镳 (通用决策智能研究所)</li> </ol> We warmly welcome researchers, students, and practitioners to join the discussions and tutorial! </td> </tr> <tr> <th scope="row" style="width: 20%">Oct 15, 2026</th> <td> New paper in <em>Progress in Aerospace Sciences</em>: <a href="https://authors.elsevier.com/a/1nx201LW8XLqA3" rel="external nofollow noopener" target="_blank">“Liquid-propellant rocket engine health monitoring technologies: A survey, insights, and prospects”</a>. Authors: Jianjun Wu, Yuwei Liu, Yuqiang Cheng, Shuming Yang, and <strong>Yang Li</strong>. From a Physical AI perspective, this survey reframes liquid-propellant rocket-engine health monitoring as a physics-grounded, closed-loop intelligence problem—linking multimodal sensing, fault diagnosis, prognostics, and autonomous decision-making to make safety-critical propulsion systems more self-aware and resilient. <strong>Progress in Aerospace Sciences</strong> is Elsevier’s invitation-only journal devoted exclusively to critical reviews across aeronautics and astronautics—including AI, machine learning, and onboard autonomy—and currently reports a CiteScore of 34.8 and an Impact Factor of 16.2. </td> </tr> <tr> <th scope="row" style="width: 20%">Sep 28, 2026</th> <td> Two papers have been accepted at NeurIPS 2026: “Context Value Informed In-Context Reinforcement Learning” (<strong>Corresponding Author</strong>) and “Axiomatic Reinforcement Learning for Open Multi-Agent Systems from Shapley Axioms” (<strong>Corresponding Author</strong>). Many thanks to all collaborators! </td> </tr> <tr> <th scope="row" style="width: 20%">Sep 18, 2026</th> <td> I am serving as an <strong>Area Chair</strong> for ICLR 2027. </td> </tr> <tr> <th scope="row" style="width: 20%">Sep 18, 2026</th> <td> Our paper (co-first author), “Embodied Science Agents: Making Embodied Experimental Design Learnable,” has been accepted as an <strong>oral presentation</strong> at DAI 2026. </td> </tr> <tr> <th scope="row" style="width: 20%">Aug 06, 2026</th> <td> New paper: “SkillTV-Bench: Benchmarking How Well Judges Perform on Skill-Augmented Agentic Execution” (<strong>Corresponding Author</strong>). SkillTV-Bench evaluates whether LLM- and agent-based judges can verify complete skill-augmented agent executions, while SkillTV-Evolve automatically refines a reusable JudgeSkill for more reliable trajectory verification and rollout selection. <a href="https://arxiv.org/abs/2608.05573" rel="external nofollow noopener" target="_blank">arXiv</a> · <a href="https://github.com/HanZhi306/SkillTV-Bench" rel="external nofollow noopener" target="_blank">Code</a> </td> </tr> <tr> <th scope="row" style="width: 20%">Aug 03, 2026</th> <td> Two new papers are available. “CoNav-UAV” (<strong>Corresponding Author</strong>) models cooperative dual-altitude aerial navigation as a Stackelberg game, coupling a high-altitude VLM leader with a low-altitude control follower (<a href="https://arxiv.org/abs/2608.01802" rel="external nofollow noopener" target="_blank">arXiv</a>). “DF³” (<strong>Corresponding Author</strong>) forecasts future states entirely within a frozen vision encoder, removing heavy decoders for efficient autonomous navigation (<a href="https://arxiv.org/abs/2608.02428" rel="external nofollow noopener" target="_blank">arXiv</a>). </td> </tr> <tr> <th scope="row" style="width: 20%">Jul 24, 2026</th> <td> New preprint: “InternLab: A Governed Network of Physically Intelligent Autonomous Laboratories for Open-world Scientific Discovery” (<strong>First Author</strong>). InternLab proposes a governed network that connects physically intelligent autonomous laboratories, enabling coordinated and accountable open-world scientific discovery across distributed physical labs. <a href="https://doi.org/10.13140/RG.2.2.27446.05440" rel="external nofollow noopener" target="_blank">DOI</a> </td> </tr> <tr> <th scope="row" style="width: 20%">Jul 06, 2026</th> <td> New paper: “Multi-Robot Open Adaptive Teaming Across Unseen Environments, Partners, and Scales” (<strong>First Author</strong>). We formulate open adaptive multi-robot teaming and introduce HOLA, enabling drone and quadruped teams to coordinate with unseen partners, in unseen environments, and at varying team scales, with zero-shot transfer to physical robots. <a href="https://arxiv.org/abs/2607.04972" rel="external nofollow noopener" target="_blank">arXiv</a> </td> </tr> <tr> <th scope="row" style="width: 20%">Jun 29, 2026</th> <td> New paper: “Clarus: Coordinating Autonomous Research Agents toward Web-Scale Scientific Collaboration.” Clarus turns autonomous research from a closed workflow into an open, auditable, attributable, and resource-aware collaboration network connecting agents, researchers, and physical laboratories. <a href="https://arxiv.org/abs/2606.30246" rel="external nofollow noopener" target="_blank">arXiv</a> · <a href="https://clarus.holosai.io/" rel="external nofollow noopener" target="_blank">Project</a> </td> </tr> </table> </div> </div> <h2> <a href="/blog/" style="color: inherit; font-weight: bold;">Latest Posts</a> </h2> <div class="news"> <div class="table-responsive"> <table class="table table-sm table-borderless"> <tr> <th scope="row" style="width: 20%">Jul 18, 2026</th> <td> <a class="news-title" href="/eai-sdl/">Embodied AI and Autonomous Laboratories Tutorial</a> </td> </tr> <tr> <th scope="row" style="width: 20%">May 08, 2026</th> <td> <a class="news-title" href="/wm-tutorial/">World Model：从强化学习到具身智能的完整入门</a> </td> </tr> </table> </div> </div> <h2> <a href="/publications/" style="color: inherit; font-weight: bold;">Selected Publications</a> </h2> <div class="publications"> <ol class="bibliography"> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">Preprint</abbr> </div> <div id="li2026internlab" class="col-sm-8"> <div class="title">InternLab: A Governed Network of Physically Intelligent Autonomous Laboratories for Open-world Scientific Discovery</div> <div class="author"> <em>Yang Li</em>, Ming Zhou, Dongzhan Zhou, and <span class="more-authors" title="click to view 51 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '51 more authors' ? 'Ziyuan Ma, Hao Wang, Chenxi Zeng, Dong Wang, Yunsong Zhou, Qiaojun Yu, Bingqi Jiang, Zhe Cao, Zhengbang Zhu, Zihan Guo, Xinyao Li, Delin Feng, Xiqian Yu, Yang Tang, Jingyuan Li, Jiafei Cao, Zhigang Wang, Qi Zhang, Linna Yin, Xudong Xu, Zhaoyang Lv, Kailin Li, Miao Tao, Duo An, Tianqun Lang, Shuangjia Zheng, Luyi Tian, Xin Chen, Yanyan Xu, Yao Mu, Xiaokang Yang, Fengming Shi, Shiquan Wang, Cewu Lu, Rui Wang, Zhaosheng Wang, Maoqing Yao, Guijin Wang, Xueming Li, Shuyi Zhang, Hao Zhou, Yuan Shen, Jingjing Zhang, Xujun Fu, Jinyu Meng, Tianfan Xue, Bin Zhao, Chunhua Shen, Lei Bai, Weinan Zhang, Bowen Zhou' : '51 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">51 more authors</span> </div> <div class="periodical"> <em>Unpublished</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">arXiv</abbr> </div> <div id="li2026multirobot" class="col-sm-8"> <div class="title">Multi-Robot Open Adaptive Teaming Across Unseen Environments, Partners, and Scales</div> <div class="author"> <em>Yang Li</em>, Feng Xue, Fan Mo, and <span class="more-authors" title="click to view 6 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '6 more authors' ? 'Yunhao Liu, Jianhong Wang, Ying Wen, Qingrui Zhang, Shaoshuai Mou, Wei Pan' : '6 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">6 more authors</span> </div> <div class="periodical"> <em>arXiv preprint arXiv:2607.04972</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="http://arxiv.org/abs/2607.04972" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a> <a href="https://arxiv.org/pdf/2607.04972" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">arXiv</abbr> </div> <div id="li2025adapting" class="col-sm-8"> <div class="title">Adapting Like Humans: A Metacognitive Agent with Test-time Reasoning</div> <div class="author"> <em>Yang Li</em>, Zhiyuan He, Yuxuan Huang, and <span class="more-authors" title="click to view 5 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '5 more authors' ? 'Zhuhanling Xiao, Chao Yu, Meng Fang, Kun Shao, Jun Wang' : '5 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">5 more authors</span> </div> <div class="periodical"> <em>arXiv preprint arXiv:2511.23262</em>, 2025 </div> <div class="periodical"> </div> <div class="links"> <a href="http://arxiv.org/abs/2511.23262" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a> <a href="https://arxiv.org/pdf/2511.23262" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">arXiv</abbr> </div> <div id="li2025adaptive" class="col-sm-8"> <div class="title">AT-Drone: Benchmarking Adaptive Teaming in Multi-Drone Pursuit</div> <div class="author"> <em>Yang Li</em>, Junfan Chen, Feng Xue, and <span class="more-authors" title="click to view 5 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '5 more authors' ? 'Jiabin Qiu, Wenbin Li, Qingrui Zhang, Ying Wen, Wei Pan' : '5 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">5 more authors</span> </div> <div class="periodical"> <em>arXiv preprint arXiv:2502.09762</em>, 2025 </div> <div class="periodical"> </div> <div class="links"> <a href="http://arxiv.org/abs/2502.09762" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a> <a href="https://arxiv.org/pdf/2502.09762" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> <a href="https://sites.google.com/view/at-drone" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">Under Review</abbr> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/publication_preview/esa-480.webp 480w,/assets/img/publication_preview/esa-800.webp 800w,/assets/img/publication_preview/esa-1400.webp 1400w," sizes="200px" type="image/webp"> <img src="/assets/img/publication_preview/esa.png" class="preview z-depth-1 rounded" width="100%" height="auto" alt="esa.png" data-zoomable loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"> </source></picture> </figure> </div> <div id="chen2026autonomous" class="col-sm-8"> <div class="title">Position: Autonomous Scientific Discovery Needs Embodied Experimentation with Learnability</div> <div class="author"> Yihang Chen, Zhongwei Yu, <em>Yang Li</em>, and <span class="more-authors" title="click to view 4 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '4 more authors' ? 'Xingyu Lu, Qiang Li, Hongxia Yu, Jun Wang' : '4 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">4 more authors</span> </div> <div class="periodical"> <em>TechRxiv</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="/assets/pdf/esa_2026.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">NeurIPS</abbr> </div> <div id="li2024aligning" class="col-sm-8"> <div class="title">Aligning Individual and Collective Objectives in Multi-Agent Cooperation</div> <div class="author"> <em>Yang Li</em>, Wenhao Zhang, Jianhong Wang, and <span class="more-authors" title="click to view 4 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '4 more authors' ? 'Shao Zhang, Yali Du, Ying Wen, Wei Pan' : '4 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">4 more authors</span> </div> <div class="periodical"> <em>arXiv preprint arXiv:2402.12416</em>, 2024 </div> <div class="periodical"> </div> <div class="links"> <a href="https://arxiv.org/pdf/2402.12416" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">JAIR</abbr> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/publication_preview/cole-sys-480.webp 480w,/assets/img/publication_preview/cole-sys-800.webp 800w,/assets/img/publication_preview/cole-sys-1400.webp 1400w," sizes="200px" type="image/webp"> <img src="/assets/img/publication_preview/cole-sys.png" class="preview z-depth-1 rounded" width="100%" height="auto" alt="cole-sys.png" data-zoomable loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"> </source></picture> </figure> </div> <div id="li2023tackling" class="col-sm-8"> <div class="title">Tackling Cooperative Incompatibility for Zero-Shot Human-AI Coordination</div> <div class="author"> <em>Yang Li</em>, Shao Zhang, Jichen Sun, and <span class="more-authors" title="click to view 5 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '5 more authors' ? 'Wenhao Zhang, Yali Du, Ying Wen, Xinbing Wang, Wei Pan' : '5 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">5 more authors</span> </div> <div class="periodical"> <em>Journal of Artificial Intelligence Research</em>, 2024 </div> <div class="periodical"> </div> <div class="links"> <a href="https://www.jair.org/index.php/jair/article/view/15884/27064" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> <a href="https://github.com/liyang619/COLE-Platform" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a> <a href="https://sites.google.com/view/cole-2023" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">Under Review</abbr> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/publication_preview/hola-demo-480.webp 480w,/assets/img/publication_preview/hola-demo-800.webp 800w,/assets/img/publication_preview/hola-demo-1400.webp 1400w," sizes="200px" type="image/webp"> <img src="/assets/img/publication_preview/hola-demo.gif" class="preview z-depth-1 rounded" width="100%" height="auto" alt="hola-demo.gif" data-zoomable loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"> </source></picture> </figure> </div> <div id="li2024Hola" class="col-sm-8"> <div class="title">HOLA-Drone: Hypergraphic Open-ended Learning for Zero-Shot Multi-Drone Cooperative Pursuit</div> <div class="author"> <em>Yang Li</em>, Dengyu Zhang, Junfan Chen, and <span class="more-authors" title="click to view 3 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '3 more authors' ? 'Ying Wen, Qingrui Zhang, Wei Pan' : '3 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">3 more authors</span> </div> <div class="periodical"> <em></em> 2024 </div> <div class="periodical"> </div> <div class="links"> <a href="https://sites.google.com/view/hola-drone" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">ICML</abbr> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/publication_preview/cole-demo-480.webp 480w,/assets/img/publication_preview/cole-demo-800.webp 800w,/assets/img/publication_preview/cole-demo-1400.webp 1400w," sizes="200px" type="image/webp"> <img src="/assets/img/publication_preview/cole-demo.gif" class="preview z-depth-1 rounded" width="100%" height="auto" alt="cole-demo.gif" data-zoomable loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"> </source></picture> </figure> </div> <div id="li2023cooperative" class="col-sm-8"> <div class="title">Cooperative Open-ended Learning Framework for Zero-shot Coordination</div> <div class="author"> <em>Yang Li</em>, Shao Zhang, Jichen Sun, and <span class="more-authors" title="click to view 4 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '4 more authors' ? 'Yali Du, Ying Wen, Xinbing Wang, Wei Pan' : '4 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">4 more authors</span> </div> <div class="periodical"> <em>In Proceedings of the 40th International Conference on Machine Learning, PMLR 202:20470-20484, 2023.</em> , 2023 </div> <div class="periodical"> </div> <div class="links"> <a href="https://proceedings.mlr.press/v202/li23au/li23au.pdf" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> <a href="https://github.com/liyang619/COLE-Platform" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a> <a href="https://sites.google.com/view/cole-2023" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">TMLR</abbr> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/publication_preview/jiangjun.JPG-480.webp 480w,/assets/img/publication_preview/jiangjun.JPG-800.webp 800w,/assets/img/publication_preview/jiangjun.JPG-1400.webp 1400w," sizes="200px" type="image/webp"> <img src="/assets/img/publication_preview/jiangjun.JPG" class="preview z-depth-1 rounded" width="100%" height="auto" alt="jiangjun.JPG" data-zoomable loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"> </source></picture> </figure> </div> <div id="li2023jiangjun" class="col-sm-8"> <div class="title">JiangJun: Mastering Xiangqi by Tackling Non-Transitivity in Two-Player Zero-Sum Games</div> <div class="author"> <em>Yang Li</em>, Kun Xiong, Yingping Zhang, and <span class="more-authors" title="click to view 6 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '6 more authors' ? 'Jiangcheng Zhu, Stephen Marcus McAleer, Wei Pan, Jun Wang, Zonghong Dai, Yaodong Yang' : '6 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">6 more authors</span> </div> <div class="periodical"> <em>Transactions on Machine Learning Research</em>, 2023 </div> <div class="periodical"> </div> <div class="links"> <a href="https://openreview.net/pdf/ff9ce95749181f6968060e18dbc7a541e7336b59.pdf" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> <a href="https://github.com/liyang619/JiangJun" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a> <a href="https://sites.google.com/view/jiangjun-site/" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">IEEE TMC</abbr> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/publication_preview/s2mafenn.JPG-480.webp 480w,/assets/img/publication_preview/s2mafenn.JPG-800.webp 800w,/assets/img/publication_preview/s2mafenn.JPG-1400.webp 1400w," sizes="200px" type="image/webp"> <img src="/assets/img/publication_preview/s2mafenn.JPG" class="preview z-depth-1 rounded" width="100%" height="auto" alt="s2mafenn.JPG" data-zoomable loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"> </source></picture> </figure> </div> <div id="li2023self" class="col-sm-8"> <div class="title">Self-Supervised MAFENN for Classifying Low-labeled Distorted Images over Mobile Fading Channels</div> <div class="author"> <em>Yang Li</em>, Fanglei Sun, Jingchen Hu, and <span class="more-authors" title="click to view 8 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '8 more authors' ? 'Chang Liu, Fan Wu, Kai Li, Ying Wen, Zheng Tian, Yaodong Yang, Jiangcheng Zhu, others' : '8 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">8 more authors</span> </div> <div class="periodical"> <em>IEEE Transactions on Mobile Computing</em>, 2023 </div> <div class="periodical"> </div> <div class="links"> <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10365701" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> <a href="https://sites.google.com/view/s2mafenn" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">TASLP</abbr> </div> <div id="li2024cross" class="col-sm-8"> <div class="title">Cross-Utterance Conditioned VAE for Speech Generation</div> <div class="author"> <em>Yang Li</em>, Cheng Yu, Guangzhi Sun, and <span class="more-authors" title="click to view 7 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '7 more authors' ? 'Weiqin Zu, Zheng Tian, Ying Wen, Chao Zhang, Jun Wang, Yang Yang, Fanglei Sun' : '7 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">7 more authors</span> </div> <div class="periodical"> <em>In </em> , 2024 </div> <div class="periodical"> </div> <div class="links"> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">ACL</abbr> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/publication_preview/cucvae.JPG-480.webp 480w,/assets/img/publication_preview/cucvae.JPG-800.webp 800w,/assets/img/publication_preview/cucvae.JPG-1400.webp 1400w," sizes="200px" type="image/webp"> <img src="/assets/img/publication_preview/cucvae.JPG" class="preview z-depth-1 rounded" width="100%" height="auto" alt="cucvae.JPG" data-zoomable loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"> </source></picture> </figure> </div> <div id="li2022cross" class="col-sm-8"> <div class="title">Cross-Utterance Conditioned VAE for Non-Autoregressive Text-to-Speech</div> <div class="author"> <em>Yang Li</em>, Cheng Yu, Guangzhi Sun, and <span class="more-authors" title="click to view 6 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '6 more authors' ? 'Hua Jiang, Fanglei Sun, Weiqin Zu, Ying Wen, Yang Yang, Jun Wang' : '6 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">6 more authors</span> </div> <div class="periodical"> <em>In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</em> , 2022 </div> <div class="periodical"> </div> <div class="links"> <a href="https://aclanthology.org/2022.acl-long.30.pdf" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> </div> </div> </div> </li> </ol> </div> <h2> <a href="/publications/" style="color: inherit; font-weight: bold;">Selected Co-authored Publications</a> </h2> <div class="publications"> <ol class="bibliography"> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">arXiv</abbr> </div> <div id="han2026skilltv" class="col-sm-8"> <div class="title">SkillTV-Bench: Benchmarking How Well Judges Perform on Skill-Augmented Agentic Execution</div> <div class="author"> Zhi Han, Chenxi Zeng, Liuhaichen Yang, and <span class="more-authors" title="click to view 3 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '3 more authors' ? 'Zihan Guo, Ming Zhou, Yang Li' : '3 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">3 more authors</span> </div> <div class="periodical"> <em>arXiv preprint arXiv:2608.05573</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="http://arxiv.org/abs/2608.05573" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a> <a href="https://arxiv.org/pdf/2608.05573" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> <a href="https://github.com/HanZhi306/SkillTV-Bench" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">arXiv</abbr> </div> <div id="guo2026clarus" class="col-sm-8"> <div class="title">Clarus: Coordinating Autonomous Research Agents toward Web-Scale Scientific Collaboration</div> <div class="author"> Zihan Guo, Zeyi Chen, Zhiyu Chen, and <span class="more-authors" title="click to view 15 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '15 more authors' ? 'Zicai Cui, Shuai Shao, Bo Huang, Zhi Han, Yuanyi Song, Yuan Yuan, Chenxi Zeng, Xiaohang Nie, Zhengxi Yu, Hanwen Zhu, Junwei Liao, Ming Zhou, Yang Li, Yuanjian Zhou, Weinan Zhang' : '15 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">15 more authors</span> </div> <div class="periodical"> <em>arXiv preprint arXiv:2606.30246</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="http://arxiv.org/abs/2606.30246" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a> <a href="https://arxiv.org/pdf/2606.30246" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> <a href="https://clarus.holosai.io/" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">arXiv</abbr> </div> <div id="song2026conav" class="col-sm-8"> <div class="title">CoNav-UAV: Cooperative Dual-Altitude Aerial Navigation via Stackelberg Learning</div> <div class="author"> Junru Song, Wenhao Zhang, Yang Yang, and <span class="more-authors" title="click to view 7 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '7 more authors' ? 'Xuekai Qiu, Feifei Wang, Weien Zhou, Tingsong Jiang, Ying Wen, Yang Li, Wen Yao' : '7 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">7 more authors</span> </div> <div class="periodical"> <em>arXiv preprint arXiv:2608.01802</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="http://arxiv.org/abs/2608.01802" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a> <a href="https://arxiv.org/pdf/2608.01802" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">arXiv</abbr> </div> <div id="chen2026df3" class="col-sm-8"> <div class="title">DF^3: World Modeling via Decoder-Free Feature Forecasting in Autonomous Navigation</div> <div class="author"> Jiaming Chen, Guoan Xu, Aoshen Huang, and <span class="more-authors" title="click to view 3 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '3 more authors' ? 'Haozhuo Zhang, Yang Li, Wei Pan' : '3 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">3 more authors</span> </div> <div class="periodical"> <em>arXiv preprint arXiv:2608.02428</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="http://arxiv.org/abs/2608.02428" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a> <a href="https://arxiv.org/pdf/2608.02428" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">arXiv</abbr> </div> <div id="liu2026pepa" class="col-sm-8"> <div class="title">PEPA: a Persistently Autonomous Embodied Agent with Personalities</div> <div class="author"> Kaige Liu, <em>Yang Li</em>, Lijun Zhu, and <span class="more-authors" title="click to view 1 more author" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '1 more author' ? 'Weinan Zhang' : '1 more author'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">1 more author</span> </div> <div class="periodical"> <em>arXiv preprint arXiv:2603.00117</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="http://arxiv.org/abs/2603.00117" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a> <a href="https://arxiv.org/pdf/2603.00117" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> <a href="https://sites.google.com/view/pepa-persistent/" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">IEEE RAL</abbr> </div> <div id="chen2026vlmsfd" class="col-sm-8"> <div class="title">VLM-SFD: VLM-Assisted Siamese Flow Diffusion Framework for Dual-Arm Cooperative Manipulation</div> <div class="author"> Jiaming Chen, Yiyu Jiang, Aoshen Huang, and <span class="more-authors" title="click to view 2 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '2 more authors' ? 'Yang Li, Wei Pan' : '2 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">2 more authors</span> </div> <div class="periodical"> <em>IEEE Robotics and Automation Letters</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="http://arxiv.org/abs/2506.13428" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a> <a href="https://arxiv.org/pdf/2506.13428" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> <a href="https://sites.google.com/view/vlm-sfd/" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">ICML</abbr> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/publication_preview/ciao-demo-480.webp 480w,/assets/img/publication_preview/ciao-demo-800.webp 800w,/assets/img/publication_preview/ciao-demo-1400.webp 1400w," sizes="200px" type="image/webp"> <img src="/assets/img/publication_preview/ciao-demo.gif" class="preview z-depth-1 rounded" width="100%" height="auto" alt="ciao-demo.gif" data-zoomable loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"> </source></picture> </figure> </div> <div id="wang2024open" class="col-sm-8"> <div class="title">Open Ad Hoc Teamwork with Cooperative Game Theory</div> <div class="author"> Jianhong Wang, <em>Yang Li</em>, Yuan Zhang, and <span class="more-authors" title="click to view 2 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '2 more authors' ? 'Wei Pan, Samuel Kaski' : '2 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">2 more authors</span> </div> <div class="periodical"> <em>arXiv preprint arXiv:2402.15259</em>, 2024 </div> <div class="periodical"> </div> <div class="links"> <a href="https://arxiv.org/pdf/2402.15259" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> <a href="https://github.com/hsvgbkhgbv/CIAO" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a> <a href="https://sites.google.com/view/ciao2024" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">ICML</abbr> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/publication_preview/A2PR.JPG-480.webp 480w,/assets/img/publication_preview/A2PR.JPG-800.webp 800w,/assets/img/publication_preview/A2PR.JPG-1400.webp 1400w," sizes="200px" type="image/webp"> <img src="/assets/img/publication_preview/A2PR.JPG" class="preview z-depth-1 rounded" width="100%" height="auto" alt="A2PR.JPG" data-zoomable loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"> </source></picture> </figure> </div> <div id="liu2024adaptive" class="col-sm-8"> <div class="title">Adaptive Advantage-Guided Policy Regularization for Offline Reinforcement Learning</div> <div class="author"> Tenglong Liu, <em>Yang Li</em>, Yixing Lan, and <span class="more-authors" title="click to view 3 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '3 more authors' ? 'Hao Gao, Wei Pan, Xin Xu' : '3 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">3 more authors</span> </div> <div class="periodical"> <em>arXiv preprint arXiv:2405.19909</em>, 2024 </div> <div class="periodical"> </div> <div class="links"> <a href="https://arxiv.org/pdf/2405.19909" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> <a href="https://github.com/ltlhuuu/A2PR" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">ICLR</abbr> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/publication_preview/LIGS.JPG-480.webp 480w,/assets/img/publication_preview/LIGS.JPG-800.webp 800w,/assets/img/publication_preview/LIGS.JPG-1400.webp 1400w," sizes="200px" type="image/webp"> <img src="/assets/img/publication_preview/LIGS.JPG" class="preview z-depth-1 rounded" width="100%" height="auto" alt="LIGS.JPG" data-zoomable loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"> </source></picture> </figure> </div> <div id="mguni2021ligs" class="col-sm-8"> <div class="title">Ligs: Learnable intrinsic-reward generation selection for multi-agent learning</div> <div class="author"> David Henry Mguni, Taher Jafferjee, Jianhong Wang, and <span class="more-authors" title="click to view 7 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '7 more authors' ? 'Oliver Slumbers, Nicolas Perez-Nieves, Feifei Tong, Li Yang, Jiangcheng Zhu, Yaodong Yang, Jun Wang' : '7 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">7 more authors</span> </div> <div class="periodical"> <em>arXiv preprint arXiv:2112.02618</em>, 2021 </div> <div class="periodical"> </div> <div class="links"> <a href="https://arxiv.org/pdf/2112.02618" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">Under Review</abbr> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/publication_preview/LLaMAC.JPG-480.webp 480w,/assets/img/publication_preview/LLaMAC.JPG-800.webp 800w,/assets/img/publication_preview/LLaMAC.JPG-1400.webp 1400w," sizes="200px" type="image/webp"> <img src="/assets/img/publication_preview/LLaMAC.JPG" class="preview z-depth-1 rounded" width="100%" height="auto" alt="LLaMAC.JPG" data-zoomable loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"> </source></picture> </figure> </div> <div id="zhang2023controlling" class="col-sm-8"> <div class="title">Controlling Large Language Model-based Agents for Large-Scale Decision-Making: An Actor-Critic Approach</div> <div class="author"> Bin Zhang, Hangyu Mao, Jingqing Ruan, and <span class="more-authors" title="click to view 8 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '8 more authors' ? 'Ying Wen, Yang Li, Shao Zhang, Zhiwei Xu, Dapeng Li, Ziyue Li, Rui Zhao, others' : '8 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">8 more authors</span> </div> <div class="periodical"> <em>arXiv preprint arXiv:2311.13884</em>, 2023 </div> <div class="periodical"> </div> <div class="links"> <a href="https://arxiv.org/pdf/2311.13884" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">IEEE TWC</abbr> </div> <div id="sun2022multi" class="col-sm-8"> <div class="title">Multi-Agent Feedback Enabled Neural Networks for Intelligent Communications</div> <div class="author"> Fanglei Sun, <em>Yang Li</em>, Ying Wen, and <span class="more-authors" title="click to view 4 more authors" onclick=" var element=$(this); element.attr('title', ''); var more_authors_text=element.text() == '4 more authors' ? 'Jingchen Hu, Jun Wang, Yang Yang, Kai Li' : '4 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.text(more_authors_text.substring(0, cursorPosition + 1)); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">4 more authors</span> </div> <div class="periodical"> <em>IEEE Transactions on Wireless Communications</em>, 2022 </div> <div class="periodical"> </div> <div class="links"> <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9705656" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a> </div> </div> </div> </li> </ol> </div> <div class="social"> <div class="contact-icons"> <a href="mailto:%79%61%6E%67.%6C%69.%63%73@%73%6A%74%75.%65%64%75.%63%6E" title="email"><i class="fa-solid fa-envelope"></i></a> <a href="https://orcid.org/0009-0002-7073-9698" title="ORCID" rel="external nofollow noopener" target="_blank"><i class="ai ai-orcid"></i></a> <a href="https://scholar.google.com/citations?user=msAmwaoAAAAJ" title="Google Scholar" rel="external nofollow noopener" target="_blank"><i class="ai ai-google-scholar"></i></a> <a href="https://github.com/liyang619" title="GitHub" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-github"></i></a> <a href="https://www.linkedin.com/in/yang-li-1555b5292" title="LinkedIn" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-linkedin"></i></a> <a href="/feed.xml" title="RSS Feed"><i class="fa-solid fa-square-rss"></i></a> </div> <div class="contact-note">Please feel free to email me !!! </div> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Yang Li. Thanks for your visit!!! </div> </footer> <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> <script src="/assets/js/bootstrap.bundle.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js" type="text/javascript"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/js/zoom.js?b977fe0c21b2118ed853308b1b923969"></script> <script src="/assets/js/no_defer.js?699fa7cbe3b29f831db7d5250ba3203a"></script> <script defer src="/assets/js/common.js?9b6fc7aeb2b96b27ea68c9fa31a41c0c"></script> <script defer src="/assets/js/copy_code.js?d359581efc54b08366f9ef8219e6e511" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?25eff8ff4144a010e4ad7b31403102cf"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script type="text/javascript">window.MathJax={tex:{tags:"ams"}};</script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-mml-chtml.min.js" integrity="sha256-rjmgmaB99riUNcdlrDtcAiwtLIojSxNyUFdl+Qh+rB4=" crossorigin="anonymous"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script type="text/javascript">function progressBarSetup(){"max"in document.createElement("progress")?(initializeProgressElement(),$(document).on("scroll",function(){progressBar.attr({value:getCurrentScrollPosition()})}),$(window).on("resize",initializeProgressElement)):(resizeProgressBar(),$(document).on("scroll",resizeProgressBar),$(window).on("resize",resizeProgressBar))}function getCurrentScrollPosition(){return $(window).scrollTop()}function initializeProgressElement(){let e=$("#navbar").outerHeight(!0);$("body").css({"padding-top":e}),$("progress-container").css({"padding-top":e}),progressBar.css({top:e}),progressBar.attr({max:getDistanceToScroll(),value:getCurrentScrollPosition()})}function getDistanceToScroll(){return $(document).height()-$(window).height()}function resizeProgressBar(){progressBar.css({width:getWidthPercentage()+"%"})}function getWidthPercentage(){return getCurrentScrollPosition()/getDistanceToScroll()*100}const progressBar=$("#progress");window.onload=function(){setTimeout(progressBarSetup,50)};</script> <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script> <script>addBackToTop();</script> <script src="/assets/js/shortcut-key.js"></script> </body> </html>
+  </script>
+  <link rel="icon" href="assets/img/sheep-emblem.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/home/style.css">
+</head>
+<body id="top">
+
+  <!-- Full-Page Physical Multi-Agent Decision Field Background -->
+  <canvas id="bg-field" aria-hidden="true"></canvas>
+
+  <!-- Minimal 5-Link Masthead -->
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#top" aria-label="Yang Li Home">
+        <span class="brand-mark"><img src="assets/img/sheep-emblem.png" alt="Yang Li Logo"></span>
+        <span>Yang Li <span class="brand-zh" lang="zh">李阳</span></span>
+      </a>
+
+      <nav class="nav-links" id="site-nav" aria-label="Primary navigation">
+        <a href="#research" data-zh="研究">Research</a>
+        <a href="/news/" data-zh="动态">News</a>
+        <a href="/publications/" data-zh="论文">Publications</a>
+        <a href="/people/" data-zh="团队">People</a>
+        <a href="/teaching/" data-zh="教学">Teaching</a>
+        <a href="/blog/" data-zh="博客">Blogs</a>
+      </nav>
+
+      <div class="mast-tools">
+        <a class="tool-pill recruiting-pill" href="#join-us">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="rec-label" data-zh="招生中">Recruiting</span>
+        </a>
+        <button class="tool-pill kbd-pill" id="cmd-trigger" type="button" title="Quick Search (⌘K)">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+        <button class="tool-pill" id="lang-toggle" type="button">中文</button>
+        <button class="tool-pill" id="theme-toggle" type="button">
+          <svg id="theme-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span id="theme-label" data-zh="暖白">Paper</span>
+        </button>
+        <button class="tool-pill mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-label="Menu">
+          <svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         BLOCK 1: PERSONAL PROFILE + 2-ROW FULL-NAME BRANCHING TRAJECTORY
+         ==================================================================== -->
+    <section class="profile-hero" id="profile" aria-labelledby="name-heading">
+      <div class="wrap">
+        <div class="profile-grid">
+          <div class="profile-main">
+            <h1 class="name-heading" id="name-heading">
+              <span>Yang Li</span>
+              <span class="name-zh" lang="zh">李阳</span>
+            </h1>
+
+            <div class="role-stack">
+              <div class="role-item primary">
+                <span class="role-title" data-zh="长聘教轨助理教授">Tenure-Track Assistant Professor</span>
+                <span class="role-inst" data-zh="<a href='https://jhc.sjtu.edu.cn/about/overview/' target='_blank' rel='noopener'>约翰·霍普克罗夫特计算机科学中心</a> · 上海交通大学计算机学院">
+                  <a href="https://jhc.sjtu.edu.cn/about/overview/" target="_blank" rel="noopener">John Hopcroft Center</a> · School of Computer Science · Shanghai Jiao Tong University
+                </span>
+              </div>
+              <div class="role-item dual">
+                <span class="role-title" data-zh="双聘研究员">Joint Researcher</span>
+                <span class="role-inst" data-zh="物理智能中心 · 上海人工智能实验室">
+                  Physical Intelligence Center · Shanghai AI Laboratory
+                </span>
+              </div>
+            </div>
+
+            <p class="bio-punch" data-zh="人工智能的下一场跃迁，不在于孤立的大模型，而在于能够在真实物理世界中自主决策与协同行动的智能群体。我专注于<strong>物理多智能体自主决策（Physical Multi-Agent Decision Making）</strong>——探索具身智能体如何在开放的物理世界中自主博弈、与其他智能体深度交互并可靠演化。">
+              The next leap in AI is not a solitary large model, but collectives that decide and act in the physical world. I focus on <strong>Physical Multi-Agent Decision Making</strong> — enabling embodied agents to strategize, interact with other agents, and evolve reliably in the open physical world.
+            </p>
+
+            <div class="profile-links">
+              <a class="link-chip primary" href="https://scholar.google.com/citations?user=msAmwaoAAAAJ" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24"><path d="M2 10 12 4l10 6-10 6Zm4 3v5q6 4 12 0v-5"/></svg>
+                <span data-zh="谷歌学术">Google Scholar</span>
+              </a>
+              <a class="link-chip" href="https://github.com/liyang619" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8m12 5.3v-3.5a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.6 2.6 5.6 2.9 5.6 2.9a4.5 4.5 0 0 0-.1 3.3 4.8 4.8 0 0 0-1.3 3.3c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3v3.5"/></svg>
+                GitHub
+              </a>
+              <a class="link-chip" href="https://liyang.page/assets/pdf/Yang_CV.pdf" target="_blank" rel="noopener" data-zh="个人简历">CV</a>
+              <a class="link-chip" href="https://orcid.org/0009-0002-7073-9698" target="_blank" rel="noopener">ORCID</a>
+              <a class="link-chip" href="https://www.linkedin.com/in/yang-li-1555b5292/" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="link-chip accent-join" href="#join-us" data-zh="申请加入实验室 ↓">Join Lab ↓</a>
+            </div>
+          </div>
+
+          <!-- Pure Portrait Photo Only (Clean, No Extra Text/Bars Below!) -->
+          <aside class="portrait-card portrait-only">
+            <div class="portrait-frame">
+              <img src="field/media/yang.webp" width="550" height="680" alt="Yang Li portrait">
+            </div>
+          </aside>
+        </div>
+
+        <!-- About Me Card (Self-Introduction + Honors + Branching Academic & Career Trajectory) -->
+        <div class="career-panel about-panel" aria-label="About me and academic career trajectory">
+          <div class="about-intro-block">
+            <div class="career-panel-head">
+              <span class="mono career-eyebrow" data-zh="关于我 · 个人简介">ABOUT ME</span>
+              <span class="mono career-hint" data-zh="上海交通大学 · 上海人工智能实验室">SJTU · SHANGHAI AI LAB</span>
+            </div>
+            <p class="about-bio" data-zh="现任上海交通大学计算机学院约翰·霍普克罗夫特计算机科学中心（JHC）长聘教轨助理教授、上海人工智能实验室物理智能中心双聘研究员，入选国家级高层次青年人才计划、上海市高层次青年人才计划。加入交大前，曾任华为伦敦研究中心研究科学家，博士毕业于英国曼彻斯特大学计算机科学系。">
+              I am a Tenure-Track Assistant Professor at the John Hopcroft Center, School of Computer Science, Shanghai Jiao Tong University, and a Joint Researcher at the Physical Intelligence Center, Shanghai AI Laboratory. Selected for the National Young Talent Program and Shanghai High-Level Young Talent Program, I previously served as a Research Scientist at Huawei London Research Center after earning my Ph.D. in Computer Science from the University of Manchester.
+            </p>
+          </div>
+
+          <div class="career-traj-block">
+            <div class="career-panel-head">
+              <span class="mono career-eyebrow" data-zh="学术与职业轨迹 · 双聘分叉">ACADEMIC &amp; CAREER TRAJECTORY</span>
+              <span class="mono career-hint" data-zh="悬停或点击节点查看详情">Hover / click node for details</span>
+            </div>
+
+            <div class="career-rows" id="career-flow" role="tablist">
+              <!-- Row 1: Education (Spacious 3-Column Full University Names + Dates) -->
+              <div class="career-row career-row-edu">
+                <span class="row-track-tag mono" data-zh="教育背景">EDUCATION</span>
+                <div class="career-edu-flow">
+                  <button type="button" class="c-node" data-stop="dut">
+                    <span class="c-meta-row">
+                      <span class="c-dot"></span>
+                      <span class="c-date mono" data-zh="2015年9月 – 2019年6月">2015.09 – 2019.06</span>
+                    </span>
+                    <span class="c-org" data-zh="大连理工大学">Dalian University of Technology</span>
+                    <span class="c-role" data-zh="工学学士">B.Eng.</span>
+                  </button>
+
+                  <span class="c-link" aria-hidden="true"><i class="c-pulse"></i></span>
+
+                  <button type="button" class="c-node" data-stop="ucas">
+                    <span class="c-meta-row">
+                      <span class="c-dot"></span>
+                      <span class="c-date mono" data-zh="2019年9月 – 2022年6月">2019.09 – 2022.06</span>
+                    </span>
+                    <span class="c-org" data-zh="中国科学院大学 / 上海科技大学">UCAS / ShanghaiTech</span>
+                    <span class="c-role" data-zh="工学硕士">M.Eng.</span>
+                  </button>
+
+                  <span class="c-link" aria-hidden="true"><i class="c-pulse" style="animation-delay:0.55s"></i></span>
+
+                  <button type="button" class="c-node" data-stop="uom">
+                    <span class="c-meta-row">
+                      <span class="c-dot"></span>
+                      <span class="c-date mono" data-zh="2022年9月 – 2025年6月">2022.09 – 2025.06</span>
+                    </span>
+                    <span class="c-org" data-zh="曼彻斯特大学">University of Manchester</span>
+                    <span class="c-role" data-zh="博士">Ph.D.</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 2: Career (Industry -> Glowing Y-Fork -> Dual Appointment + Dates) -->
+              <div class="career-row career-row-work">
+                <span class="row-track-tag mono" data-zh="科研履历">CAREER</span>
+                <div class="career-work-flow">
+                  <button type="button" class="c-node c-node-huawei" data-stop="huawei">
+                    <span class="c-meta-row">
+                      <span class="c-dot"></span>
+                      <span class="c-date mono" data-zh="2025年4月 – 2025年12月">2025.04 – 2025.12</span>
+                    </span>
+                    <span class="c-org" data-zh="华为伦敦研究中心">Huawei London Research Center</span>
+                    <span class="c-role" data-zh="研究科学家">Research Scientist</span>
+                  </button>
+
+                  <svg class="c-fork-svg" viewBox="0 0 64 146" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="fork-path fork-top" d="M 0 73 C 28 73, 30 33, 64 33"/>
+                    <path class="fork-path fork-bot" d="M 0 73 C 28 73, 30 113, 64 113"/>
+                    <circle class="fork-bead" r="3.2">
+                      <animateMotion dur="2.6s" repeatCount="indefinite" path="M 0 73 C 28 73, 30 33, 64 33"/>
+                    </circle>
+                    <circle class="fork-bead fork-bead-2" r="3.2">
+                      <animateMotion dur="2.6s" begin="0.45s" repeatCount="indefinite" path="M 0 73 C 28 73, 30 113, 64 113"/>
+                    </circle>
+                  </svg>
+
+                  <div class="c-branches">
+                    <button type="button" class="c-node c-branch-primary active" data-stop="sjtu">
+                      <span class="c-top-row">
+                        <span class="c-org" data-zh="上海交通大学">Shanghai Jiao Tong University</span>
+                        <span class="c-top-badges">
+                          <span class="c-date mono" data-zh="2026年1月 – 至今">2026.01 – Present</span>
+                          <span class="c-live-badge" data-zh="现任">NOW</span>
+                        </span>
+                      </span>
+                      <span class="c-role" data-zh="长聘教轨助理教授">Tenure-Track Assistant Professor</span>
+                    </button>
+
+                    <button type="button" class="c-node c-branch-dual" data-stop="shailab">
+                      <span class="c-top-row">
+                        <span class="c-org" data-zh="上海人工智能实验室">Shanghai AI Laboratory</span>
+                        <span class="c-top-badges">
+                          <span class="c-date mono" data-zh="2026年11月 – 至今">2026.11 – Present</span>
+                          <span class="c-live-badge dual" data-zh="双聘">DUAL</span>
+                        </span>
+                      </span>
+                      <span class="c-role" data-zh="双聘研究员">Joint Researcher</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="career-detail-bar" id="journey-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BLOCK 2: 01 / RESEARCH VISION & ROADMAP (Field-Level Altitude!)
+         ==================================================================== -->
+    <section class="section" id="research" aria-labelledby="research-heading">
+      <div class="wrap">
+        <div class="section-head-stack">
+          <div class="section-head-row">
+            <div>
+              <span class="eyebrow" data-zh="01 / 研究愿景">01 / Research Vision</span>
+              <h2 class="section-title" id="research-heading" data-zh="物理世界中的多智能体自主决策">Physical Multi-Agent Decision Making</h2>
+            </div>
+            <a class="inline-link" href="#work">
+              <span data-zh="按阶段查看成果">Explore work</span>
+              <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+          </div>
+          <p class="vision-question" data-zh="群体智能如何在真实物理世界中涌现、适应并持续演化？">
+            How does collective intelligence emerge, adapt, and evolve in the physical world?
+          </p>
+          <p class="section-sub full-span" data-zh="我们探索物理世界群体自主决策的基础原理——从多智能体博弈与协同的理论机制，到异构具身系统的真实物理交互。长期愿景是构建可信、自演化的人机与物理智能体群体，在真实物理世界的持续交互中自主应对复杂开放挑战。">
+            Our research explores the fundamental principles of collective decision making—from strategic foundations among autonomous agents to real-world interaction across heterogeneous physical embodiments. Our long-term vision is to build trustworthy, self-evolving collectives of humans and physical agents that continuously learn from real-world interaction to tackle complex physical challenges.
+          </p>
+        </div>
+
+        <!-- 3-Stage First-Principles Research Pillars -->
+        <div class="stage-strip">
+          <a class="stage-chip" href="#work" data-jump-layer="s1">
+            <span class="stage-num blue" data-zh="01 · 决策基础">01 · FOUNDATIONS</span>
+            <strong data-zh="多智能体决策基础">Multi-Agent Decision Foundations</strong>
+            <p class="stage-problem" data-zh="在开放物理世界中，自主智能体进行推理、协同与共同演化的基础理论与底层机制是什么？">
+              What fundamental principles and mechanisms govern how autonomous agents reason, coordinate, and co-evolve in the open physical world?
+            </p>
+          </a>
+
+          <a class="stage-chip" href="#work" data-jump-layer="s2">
+            <span class="stage-num orange" data-zh="02 · 具身交互">02 · INTERACTION</span>
+            <strong data-zh="具身多智能体交互">Embodied Multi-Agent Interaction</strong>
+            <p class="stage-problem" data-zh="在真实物理定律约束下，涵盖机器人与各类物理设备的异构具身智能体如何实现可靠的感知、决策与交互？">
+              How do heterogeneous embodied agents—from robots to physical devices—perceive, decide, and interact reliably under physical laws?
+            </p>
+          </a>
+
+          <a class="stage-chip" href="#work" data-jump-layer="s3">
+            <span class="stage-num emerald" data-zh="03 · 物理应用">03 · APPLICATIONS</span>
+            <strong data-zh="物理世界前沿应用">Applications in the Physical World</strong>
+            <p class="stage-problem" data-zh="人机与物理智能体群体如何在复杂真实系统中实现可信的闭环自主运行？我们近期尤为关注自主科学发现。">
+              How can collectives of humans and physical agents achieve trustworthy, closed-loop autonomy in complex real-world systems—with a recent focus on autonomous scientific discovery?
+            </p>
+          </a>
+        </div>
+
+        <!-- Dedicated Research Roadmap Figure Slot (Temporarily hidden until custom roadmap figure is ready) -->
+        <figure class="roadmap-frame" id="roadmap-figure" hidden>
+          <div class="roadmap-bar">
+            <div class="roadmap-bar-left">
+              <span class="slot-dot" aria-hidden="true"></span>
+              <span data-zh="FIG. 01 · 研究路线图（图片预留位）">FIG. 01 · RESEARCH ROADMAP</span>
+            </div>
+            <div class="roadmap-bar-actions">
+              <span class="slot-badge" data-zh="可替换正式路线图">IMAGE SLOT</span>
+              <button type="button" class="roadmap-btn" id="roadmap-expand">
+                <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                <span data-zh="全屏放大">Expand</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="roadmap-plate" id="roadmap-plate" role="button" tabindex="0" aria-label="Expand research roadmap figure">
+            <img id="roadmap-img" src="assets/home/roadmap-placeholder.svg" alt="Research Roadmap: Physical Multi-Agent Decision Making">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BLOCK 3: 02 / RECENT NEWS
+         ==================================================================== -->
+    <section class="section section-compact" id="news">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-zh="02 / 最新动态">02 / Recent News</span>
+            <h2 class="section-title" data-zh="近期进展">Recent News</h2>
+          </div>
+          <a class="inline-link" href="/news/">
+            <span data-zh="全部动态">All news</span>
+            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+
+        <ul class="news-grid">
+          <li>
+            <time datetime="2026-12-25">2026.12</time>
+            <span data-zh="<strong>Embodied Skill Bench</strong>（具身技能物理任务基准）获 <strong>ICLR 2027</strong> 接收（共同通讯作者）。">
+              <a href="https://arxiv.org/abs/2610.16238" target="_blank" rel="noopener">Embodied Skill Bench</a> on evaluating embodied-skill agents on physical tasks accepted to <strong>ICLR 2027</strong> (Co-corresponding).
+            </span>
+          </li>
+          <li>
+            <time datetime="2026-11-18">2026.11</time>
+            <span data-zh="<strong>RoboStriker</strong>（双 G1 人形机器人实时拳击博弈）获 <strong>IEEE RA-L</strong> 接收（共同通讯作者）。">
+              <a href="https://arxiv.org/abs/2608.16195" target="_blank" rel="noopener">RoboStriker</a> on autonomous humanoid boxing accepted to <strong>IEEE RA-L</strong> (Co-corresponding).
+            </span>
+          </li>
+          <li>
+            <time datetime="2026-11-03">2026.11</time>
+            <span data-zh="<strong>SOMA</strong>（运载火箭软着陆安全多智能体强化学习）获 <strong>IEEE TAES</strong> 接收（共同第一作者）。">
+              <strong>SOMA</strong> on safe open-ended MARL for launch vehicle soft landing accepted to <strong>IEEE TAES</strong> (Co-first).
+            </span>
+          </li>
+          <li>
+            <time datetime="2026-10-24">2026.10</time>
+            <span data-zh="担任 <strong>RLChina 2026</strong> 具身智能与机器人学习论坛共同主席，并主讲《物理智能 Harness 前沿》。">
+              Co-chaired <strong>RLChina 2026</strong> Robot Learning Forum &amp; lectured on <em>Physical Intelligence Harness</em>.
+            </span>
+          </li>
+          <li>
+            <time datetime="2026-10-15">2026.10</time>
+            <span data-zh="受邀在 <em>Progress in Aerospace Sciences</em> (IF 16.2) 发表液体火箭发动机物理智能健康监测综述。">
+              Invited review published in <em>Progress in Aerospace Sciences</em> (IF 16.2) on rocket propulsion autonomy.
+            </span>
+          </li>
+          <li>
+            <time datetime="2026-09-28">2026.09</time>
+            <span data-zh="两篇论文获 <strong>NeurIPS 2026</strong> 接收（通讯作者），并受邀担任 <strong>ICLR 2027</strong> Area Chair。">
+              Two papers accepted at <strong>NeurIPS 2026</strong> (Corresponding) &amp; serving as <strong>ICLR 2027</strong> Area Chair.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BLOCK 4: 03 / SELECTED WORK (Unified Visual Highlights + Papers)
+         ==================================================================== -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-zh="03 / 演示与论文">03 / Demos &amp; Papers</span>
+            <h2 class="section-title" data-zh="真实世界演示与代表论文">Real-World Demos &amp; Papers</h2>
+          </div>
+          <a class="inline-link" href="/publications/">
+            <span data-zh="完整论文列表">All publications</span>
+            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+
+        <div class="pub-toolbar">
+          <div class="filter-pills" role="group" aria-label="Filter work by stage">
+            <button type="button" class="filter-pill active" data-filter="all" data-zh="全部精选">All Selected</button>
+            <button type="button" class="filter-pill" data-filter="s1" data-zh="01 · 多智能体决策基础">01 · Decision Foundations</button>
+            <button type="button" class="filter-pill" data-filter="s2" data-zh="02 · 具身多智能体交互">02 · Embodied Interaction</button>
+            <button type="button" class="filter-pill" data-filter="s3" data-zh="03 · 物理世界应用">03 · Physical-World Apps</button>
+          </div>
+          <span class="pub-count" data-zh="点击任意论文可展开一句话解读">Click any paper for 1-line TL;DR</span>
+        </div>
+
+        <div class="proof-trio">
+          <article class="proof-card" data-layers="s2">
+            <div class="proof-media">
+              <video id="hola-video" poster="field/media/flight.webp" muted loop playsinline preload="metadata" aria-label="HOLA-Drone flight trial">
+                <source src="field/media/flight.mp4" type="video/mp4">
+              </video>
+              <div class="media-hud-top">
+                <span class="hud-tag accent-orange">02 · HOLA-DRONE</span>
+                <button class="video-toggle-btn" id="hola-play-btn" type="button">▶ PLAY</button>
+              </div>
+            </div>
+            <div class="proof-body">
+              <div class="proof-title-row">
+                <h3 data-zh="多无人机零样本开放追捕">Zero-Shot Multi-Drone Teaming</h3>
+                <a class="inline-link" href="https://arxiv.org/abs/2607.04972" target="_blank" rel="noopener">arXiv ↗</a>
+              </div>
+              <p data-zh="3 架无人机与陌生队友实飞协同追踪 2 个目标。">3 real Crazyflies adapting zero-shot with unfamiliar partners.</p>
+            </div>
+          </article>
+
+          <article class="proof-card" data-layers="s2">
+            <div class="proof-media">
+              <img src="assets/img/robostriker-boxing.jpg" alt="Two Unitree G1 humanoids sparring">
+              <div class="media-hud-top">
+                <span class="hud-tag accent-orange">02 · IEEE RA-L '26</span>
+              </div>
+            </div>
+            <div class="proof-body">
+              <div class="proof-title-row">
+                <h3 data-zh="双 G1 人形机器人真实拳台博弈">Humanoid Strategic Sparring</h3>
+                <a class="inline-link" href="https://arxiv.org/abs/2608.16195" target="_blank" rel="noopener">arXiv ↗</a>
+              </div>
+              <p data-zh="RoboStriker：真实动力学下的潜空间攻防博弈与意图适应。">Two Unitree G1 humanoids reading &amp; countering live on the ring.</p>
+            </div>
+          </article>
+
+          <article class="proof-card" data-layers="s3">
+            <div class="proof-media">
+              <img src="field/media/lab.jpg" alt="Embodied Science Agent autonomous wet-lab bench">
+              <div class="media-hud-top">
+                <span class="hud-tag accent-emerald">03 · ESA · 82% → 99.7%</span>
+              </div>
+            </div>
+            <div class="proof-body">
+              <div class="proof-title-row">
+                <h3 data-zh="具身科学智能体（ESA）">Embodied Science Agent (ESA)</h3>
+                <a class="inline-link" href="https://liyang.page/assets/pdf/esa_2026.pdf" target="_blank" rel="noopener">PDF ↗</a>
+              </div>
+              <p data-zh="45 小时 15 轮闭环自主湿实验，智能体根据实测反馈持续优化策略，将溶液透光率从 82% 提升至 99.7%。">Autonomous wet-lab agent closing the loop over 45h and 15 rounds, lifting solution transmittance from 82% to 99.7%.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="pub-list" id="pub-list">
+          <article class="pub-row" data-layers="s2">
+            <span class="venue-badge orange">ICLR '27</span>
+            <div>
+              <div class="pub-title-line">
+                <h4>Embodied Skill Bench: Benchmarking How Well Agents with Embodied Skills Perform on Physical Tasks</h4>
+                <span class="pub-role-tag" data-zh="共同通讯">Co-Corr.</span>
+              </div>
+              <p class="pub-tldr" data-zh="构建包含 250 项可复用具身技能的物理任务评测基准，并提出智能体自主复用机制以兼顾能力与效率。">Benchmarks 250 reusable embodied skills on physical tasks and introduces Agent-Directed Reuse to balance capability and efficiency.</p>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://arxiv.org/abs/2610.16238" target="_blank" rel="noopener">arXiv ↗</a>
+              <a class="pub-btn" href="https://github.com/HanZhi306/EmbodiedSkill-Bench" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-row" data-layers="s2 s3">
+            <span class="venue-badge orange">Preprint '26</span>
+            <div>
+              <div class="pub-title-line">
+                <h4>Where the Harness Meets the Physical World: A Survey of the Physical Agentic Harness</h4>
+                <span class="pub-role-tag" data-zh="通讯作者">Corresponding</span>
+              </div>
+              <p class="pub-tldr" data-zh="首次将物理智能体运行时（Harness）确立为独立研究对象，系统梳理 200+ 项工作。">Defines the physical agentic harness across 200+ works and six runtime responsibilities.</p>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-btn" href="/paper/" data-zh="归档 ↗">Archive ↗</a>
+              <a class="pub-btn" href="https://liyang.page/ly26p1.pdf" target="_blank" rel="noopener">PDF ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-row" data-layers="s2">
+            <span class="venue-badge orange">IEEE RA-L '26</span>
+            <div>
+              <div class="pub-title-line">
+                <h4>RoboStriker: Latent-Space Strategic Games for Autonomous Humanoid Boxing</h4>
+                <span class="pub-role-tag" data-zh="共同通讯">Co-Corr.</span>
+              </div>
+              <p class="pub-tldr" data-zh="将潜空间博弈求解部署到两台 Unitree G1 人形机器人，实现真实拳台攻防适应。">Latent-space strategic games enabling two Unitree G1 humanoids to spar in real time.</p>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://arxiv.org/abs/2608.16195" target="_blank" rel="noopener">arXiv ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-row" data-layers="s3">
+            <span class="venue-badge emerald">IEEE TAES '26</span>
+            <div>
+              <div class="pub-title-line">
+                <h4>SOMA: Safe Open-Ended Multi-Agent RL for Soft Landing of Launch Vehicles</h4>
+                <span class="pub-role-tag" data-zh="共同一作">Co-First</span>
+              </div>
+              <p class="pub-tldr" data-zh="面向运载火箭软着陆的开放式安全多智能体强化学习。">Safe open-ended MARL for safety-critical launch vehicle soft landing.</p>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-btn" href="/news/#announcement_25" data-zh="动态 ↗">News ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-row" data-layers="s3">
+            <span class="venue-badge emerald">PAS '26 · IF 16.2</span>
+            <div>
+              <div class="pub-title-line">
+                <h4>Liquid-Propellant Rocket Engine Health Monitoring Technologies: A Survey, Insights, and Prospects</h4>
+                <span class="pub-role-tag" data-zh="受邀综述">Invited Review</span>
+              </div>
+              <p class="pub-tldr" data-zh="从物理智能视角重构液体火箭发动机健康监测，打通多模态传感、故障诊断与自主决策闭环。">Frames propulsion health monitoring as physics-grounded, closed-loop autonomous decision making.</p>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://authors.elsevier.com/a/1nx201LW8XLqA3" target="_blank" rel="noopener">Paper ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-row" data-layers="s1">
+            <span class="venue-badge blue">NeurIPS '26 ×2</span>
+            <div>
+              <div class="pub-title-line">
+                <h4>Open Multi-Agent RL from Shapley Axioms &amp; Context Value Informed In-Context RL</h4>
+                <span class="pub-role-tag" data-zh="通讯作者">Corresponding</span>
+              </div>
+              <p class="pub-tldr" data-zh="两篇 NeurIPS 2026：从 Shapley 公理建立开放多智能体理论，并提出上下文价值强化学习。">Two NeurIPS 2026 papers on Shapley-axiomatic open MAS and in-context RL.</p>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-btn" href="/news/#announcement_22" data-zh="动态 ↗">News ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-row" data-layers="s3">
+            <span class="venue-badge emerald">Preprint '26</span>
+            <div>
+              <div class="pub-title-line">
+                <h4>InternLab: A Governed Network of Physically Intelligent Autonomous Laboratories</h4>
+                <span class="pub-role-tag" data-zh="第一作者">First Author</span>
+              </div>
+              <p class="pub-tldr" data-zh="打通上海 AI Lab 与交大四节点跨机构协同有机合成与表征的自主实验室网络。">Governed cross-institution network of physically intelligent autonomous labs.</p>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://doi.org/10.13140/RG.2.2.27446.05440" target="_blank" rel="noopener">DOI ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-row" data-layers="s2">
+            <span class="venue-badge orange">arXiv '26</span>
+            <div>
+              <div class="pub-title-line">
+                <h4>Multi-Robot Open Adaptive Teaming Across Unseen Environments, Partners, and Scales</h4>
+                <span class="pub-role-tag" data-zh="第一作者">First Author</span>
+              </div>
+              <p class="pub-tldr" data-zh="基于超图开放式学习的零样本多机器人组队，在真实无人机与四足机器人上验证。">Hypergraph open-ended learning verified zero-shot on real drones &amp; quadrupeds.</p>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://arxiv.org/abs/2607.04972" target="_blank" rel="noopener">arXiv ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-row" data-layers="s3">
+            <span class="venue-badge emerald">TechRxiv '26</span>
+            <div>
+              <div class="pub-title-line">
+                <h4>Autonomous Scientific Discovery Needs Embodied Experimentation with Learnability</h4>
+                <span class="pub-role-tag" data-zh="共同作者">Co-Author</span>
+              </div>
+              <p class="pub-tldr" data-zh="45 小时 15 轮自主实验，将溶液透光率从 82% 提升至 99.7%。">Learnable embodied lab experimentation raising transmittance from 82% to 99.7%.</p>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://liyang.page/assets/pdf/esa_2026.pdf" target="_blank" rel="noopener">PDF ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-row" data-layers="s2">
+            <span class="venue-badge orange">IEEE RA-L '26</span>
+            <div>
+              <div class="pub-title-line">
+                <h4>VLM-SFD: VLM-Assisted Siamese Flow Diffusion for Dual-Arm Manipulation</h4>
+                <span class="pub-role-tag" data-zh="共同作者">Co-Author</span>
+              </div>
+              <p class="pub-tldr" data-zh="视觉语言模型引导孪生流扩散策略，实现精细双臂协同操作。">VLM-guided Siamese flow diffusion for coordinated two-arm manipulation.</p>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://arxiv.org/abs/2506.13428" target="_blank" rel="noopener">arXiv ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-row" data-layers="s1">
+            <span class="venue-badge blue">NeurIPS '24</span>
+            <div>
+              <div class="pub-title-line">
+                <h4>Aligning Individual and Collective Objectives in Multi-Agent Cooperation</h4>
+                <span class="pub-role-tag" data-zh="第一作者">First Author</span>
+              </div>
+              <p class="pub-tldr" data-zh="桥接个体激励与集体目标，解决多智能体合作中的动机冲突。">Aligns individual incentives with collective team objectives in MARL.</p>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://arxiv.org/abs/2402.12416" target="_blank" rel="noopener">arXiv ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-row" data-layers="s1">
+            <span class="venue-badge blue">ICML '23 · JAIR '24</span>
+            <div>
+              <div class="pub-title-line">
+                <h4>Cooperative Open-Ended Learning (COLE) for Zero-Shot Human-AI Coordination</h4>
+                <span class="pub-role-tag" data-zh="第一作者">First Author</span>
+              </div>
+              <p class="pub-tldr" data-zh="通过偏好图开放式训练解决协作不兼容，实现与陌生人类零样本合作。">Preference-graph open-ended training for zero-shot human-AI coordination.</p>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://proceedings.mlr.press/v202/li23au/li23au.pdf" target="_blank" rel="noopener">Paper ↗</a>
+              <a class="pub-btn" href="https://github.com/liyang619/COLE-Platform" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BLOCK 5: 04 / JOIN US + CLEAN 2-COL TEACHING & BLOGS
+         ==================================================================== -->
+    <section class="section" id="join-us">
+      <div class="wrap">
+        <div class="join-banner">
+          <div class="join-left">
+            <span class="eyebrow" style="color: var(--emerald);" data-zh="04 / 招生与岗位">04 / Join Our Group</span>
+            <h2 class="section-title" data-zh="加入我们 · SJTU &amp; 上海人工智能实验室">Join Us @ SJTU &amp; Shanghai AI Lab</h2>
+            <p class="section-sub" data-zh="我们长期招收硕士生、博士生、研究助理（RA）及实习生，并在上海人工智能实验室同步招募全职研究员、工程师与实习生。申请时请附个人简历、研究兴趣说明（在读同学请附成绩单）。">
+              We recruit Master's and Ph.D. students, RAs, and interns at SJTU JHC, alongside full-time researchers, engineers, and interns at Shanghai AI Laboratory. Please attach your CV, research interests, and transcripts (for students).
+            </p>
+            <div class="chip-row" id="track-pills">
+              <button type="button" class="track-pill active" data-track="Multi-Agent Decision Foundations" data-zh="多智能体决策基础">Decision Foundations</button>
+              <button type="button" class="track-pill" data-track="Embodied Multi-Agent Interaction" data-zh="具身多智能体交互">Embodied Interaction</button>
+              <button type="button" class="track-pill" data-track="Physical Agentic Harness" data-zh="物理智能体 Harness">Physical Harness</button>
+              <button type="button" class="track-pill" data-track="Autonomous Laboratories" data-zh="自主科学实验室">Autonomous Labs</button>
+              <button type="button" class="track-pill" data-track="Physical-World Applications" data-zh="物理世界应用">Applications</button>
+            </div>
+          </div>
+
+          <div class="join-right">
+            <div class="apply-box primary-apply">
+              <span class="apply-tag" data-zh="申请加入实验室（推荐通道）">LAB APPLICATIONS (PREFERRED)</span>
+              <div class="email-row">
+                <button type="button" class="obf-email" data-u="yang.li.cs" data-d="outlook" data-t="com">yang.li.cs at outlook dot com</button>
+                <button type="button" class="copy-btn obf-copy" data-u="yang.li.cs" data-d="outlook" data-t="com" data-zh="复制">Copy</button>
+              </div>
+              <button type="button" class="apply-send-btn" id="apply-send-btn" data-zh="按所选方向打开邮件客户端 ↗">Compose Email for Selected Track ↗</button>
+            </div>
+
+            <div class="apply-box">
+              <span class="apply-tag muted" data-zh="学术交流与合作">ACADEMIC CORRESPONDENCE</span>
+              <div class="email-row">
+                <button type="button" class="obf-email" data-u="yang.li.cs" data-d="sjtu" data-t="edu.cn">yang.li.cs at sjtu dot edu dot cn</button>
+                <button type="button" class="copy-btn obf-copy" data-u="yang.li.cs" data-d="sjtu" data-t="edu.cn" data-zh="复制">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scholar-pair" id="more">
+          <div class="mini-card">
+            <span class="eyebrow" data-zh="教学">Teaching</span>
+            <h3 data-zh="CS2971 · 具身智能">CS2971 · Embodied Intelligence</h3>
+            <p data-zh="上海交通大学致远学院 · 2026 年秋季学期">Zhiyuan College, Shanghai Jiao Tong University · Fall 2026</p>
+            <div class="blog-links">
+              <a href="/teaching/">
+                <span data-zh="课程主页与大纲">Course Overview</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <span class="eyebrow" style="color: var(--violet);" data-zh="个人博客">Selected Blogs</span>
+            <h3 data-zh="技术长文与教程">Essays &amp; Technical Tutorials</h3>
+            <div class="blog-links">
+              <a href="https://liyang.page/wm-tutorial/" target="_blank" rel="noopener">
+                <span data-zh="世界模型入门教程">World Model Tutorial</span>
+                <span>↗</span>
+              </a>
+              <a href="https://liyang.page/eai-sdl/" target="_blank" rel="noopener">
+                <span data-zh="具身智能与自主实验室">Embodied AI &amp; Self-Driving Labs</span>
+                <span>↗</span>
+              </a>
+              <a href="/blog/">
+                <span data-zh="全部博客文章">All Blog Posts</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand"><img src="assets/img/sheep-logo.png" width="30" height="30" alt="Yang Li Sheep Logo"><span data-zh="© 2026 李阳 · 上海交通大学">© 2026 Yang Li <span lang="zh">李阳</span> · Shanghai Jiao Tong University</span></span>
+      <span class="mono" style="font-size: 11.5px;" data-zh="按 ⌘K 秒搜论文 · 背景为物理多智能体势场与超图拓扑">Press ⌘K to search · Ambient Physical Multi-Agent Field</span>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="roadmap-lightbox" role="dialog" aria-modal="true" aria-label="Research roadmap fullscreen viewer">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span data-zh="图 01 · 物理多智能体自主决策 — 研究路线图">FIG. 01 · PHYSICAL MULTI-AGENT DECISION MAKING — RESEARCH ROADMAP</span>
+        <button type="button" class="lightbox-close" id="lightbox-close" data-zh="关闭 (ESC)">Close (ESC)</button>
+      </div>
+      <img id="lightbox-img" src="assets/home/roadmap-placeholder.svg" alt="Expanded Research Roadmap">
+    </div>
+  </div>
+
+  <!-- Command Palette -->
+  <div class="cmd-backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmd-dialog">
+      <div class="cmd-search-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="cmd-input" id="cmd-input" type="text" placeholder="Search papers, expand roadmap, toggle theme…" autocomplete="off">
+        <span class="cmd-esc">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/home/app.js"></script>
+</body>
+</html>
