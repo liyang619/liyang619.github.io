@@ -31,6 +31,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/home/style.css">
+  <script>
+    (function(){try{var m=localStorage.getItem('physicalma-theme-mode');if(!m){var t=localStorage.getItem('theme');m=t==='light'?'paper':(t==='dark'?'dark':'system');}var r=(m==='dark'||m==='paper')?m:(window.matchMedia&&!window.matchMedia('(prefers-color-scheme: dark)').matches?'paper':'dark');document.documentElement.dataset.theme=r;document.documentElement.dataset.themeMode=m;}catch(e){}})();
+  </script>
 </head>
 <body id="top">
 
@@ -64,9 +67,9 @@
           <span class="kbd-hint">⌘K</span>
         </button>
         <button class="tool-pill" id="lang-toggle" type="button">中文</button>
-        <button class="tool-pill" id="theme-toggle" type="button">
-          <svg id="theme-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
-          <span id="theme-label" data-zh="暖白">Paper</span>
+        <button class="tool-pill" id="theme-toggle" type="button" title="Cycle Theme: System (Auto) → Dark → Paper">
+          <svg id="theme-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
+          <span id="theme-label" data-zh="跟随系统">Auto</span>
         </button>
         <button class="tool-pill mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-label="Menu">
           <svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg>
@@ -348,6 +351,12 @@
             </span>
           </li>
           <li>
+            <time datetime="2026-11-05">2026.11</time>
+            <span data-zh="主导研发的自主实验室操作系统 <a href='https://mp.weixin.qq.com/s/ocdVPHpn0TReHkQMpQblig' target='_blank' rel='noopener'><strong>书生·天枢（Sage·LabOS）</strong></a> 正式上线，在临港实验室完成 5 轮 335 个 LNP 配方闭环自主实验，包封率从 67% 跃升至 98%。">
+              Launched <a href="https://mp.weixin.qq.com/s/ocdVPHpn0TReHkQMpQblig" target="_blank" rel="noopener"><strong>Sage·LabOS (书生·天枢)</strong></a>, a self-evolving autonomous lab OS validated at Lingang Lab over 5 closed-loop rounds &amp; 335 LNP formulations (67% → 98% encapsulation).
+            </span>
+          </li>
+          <li>
             <time datetime="2026-11-03">2026.11</time>
             <span data-zh="<strong>SOMA</strong>（运载火箭软着陆安全多智能体强化学习）获 <strong>IEEE TAES</strong> 接收（共同第一作者）。">
               <strong>SOMA</strong> on safe open-ended MARL for launch vehicle soft landing accepted to <strong>IEEE TAES</strong> (Co-first).
@@ -401,6 +410,43 @@
           <span class="pub-count" data-zh="点击任意论文可展开一句话解读">Click any paper for 1-line TL;DR</span>
         </div>
 
+        <!-- Flagship System Spotlight: Sage·LabOS (书生·天枢) -->
+        <article class="flagship-card" data-layers="s3">
+          <div class="flagship-media">
+            <video id="tianshu-video" poster="field/media/tianshu.webp" muted loop playsinline preload="metadata" aria-label="Sage LabOS autonomous laboratory demonstration">
+              <source src="field/media/tianshu.mp4" type="video/mp4">
+            </video>
+            <div class="media-hud-top">
+              <span class="hud-tag accent-emerald">03 · FLAGSHIP · SAGE·LABOS</span>
+              <button class="video-toggle-btn" id="tianshu-play-btn" type="button">▶ PLAY</button>
+            </div>
+          </div>
+          <div class="flagship-body">
+            <span class="flagship-eyebrow" data-zh="旗舰系统 · 上海人工智能实验室 LabOS 团队">FLAGSHIP SYSTEM · LEAD LABOS TEAM @ SHANGHAI AI LAB</span>
+            <h3 class="flagship-title" data-zh="书生·天枢（Sage·LabOS）">Sage·LabOS (书生·天枢)</h3>
+            <p class="flagship-sub" data-zh="自主实验室自进化中枢操作系统">Self-Evolving Operating System for Autonomous Laboratories</p>
+            <p class="flagship-desc" data-zh="以实验设备协议书生 SCP-Lab 为统一接口、书生物理世界模型 W0 驱动轮式双臂机器人操作，通过能力发现、任务编排、执行调度与数据回流四大能力，在临港实验室打通核酸药物 LNP 干湿闭环自进化验证。">Built on SCP-Lab unified device protocols and W0 physical world models, coordinating scientific agents, GUI instrument drivers, and wheeled dual-arm robots across capability discovery, orchestration, scheduling, and closed-loop data feedback.</p>
+            <div class="flagship-metrics">
+              <div class="flagship-metric">
+                <strong data-zh="5 轮闭环">5 Rounds</strong>
+                <span data-zh="干湿自主迭代">Closed-Loop Iter.</span>
+              </div>
+              <div class="flagship-metric">
+                <strong data-zh="335 配方">335 Formulations</strong>
+                <span data-zh="LNP 自动合成验证">LNP Auto-Synthesis</span>
+              </div>
+              <div class="flagship-metric">
+                <strong>67% → 98%</strong>
+                <span data-zh="包封率跃升">Encapsulation Rate</span>
+              </div>
+            </div>
+            <div class="flagship-actions">
+              <a class="flagship-btn primary" href="https://mp.weixin.qq.com/s/ocdVPHpn0TReHkQMpQblig" target="_blank" rel="noopener" data-zh="官方发布报道 ↗">Official Release ↗</a>
+              <a class="flagship-btn" href="https://doi.org/10.13140/RG.2.2.27446.05440" target="_blank" rel="noopener" data-zh="InternLab 论文 ↗">InternLab Paper ↗</a>
+            </div>
+          </div>
+        </article>
+
         <div class="proof-trio">
           <article class="proof-card" data-layers="s2">
             <div class="proof-media">
@@ -443,6 +489,69 @@
                 <a class="inline-link" href="https://sites.google.com/view/x-box-humanoid" target="_blank" rel="noopener" data-zh="视频 ↗">Videos ↗</a>
               </div>
               <p data-zh="X-Box：单一共享策略驱动异构人形机器人（A3 与 G1）实机自主对抗。">Single shared policy driving Agibot A3 &amp; Unitree G1 in real-world autonomous boxing.</p>
+            </div>
+          </article>
+
+          <article class="proof-card" data-layers="s2">
+            <div class="proof-media">
+              <video id="vlmsfd-video" poster="field/media/vlmsfd.webp" muted loop playsinline preload="metadata" aria-label="VLM-SFD real-world dual-arm cooperative manipulation">
+                <source src="field/media/vlmsfd.mp4" type="video/mp4">
+              </video>
+              <div class="media-hud-top">
+                <span class="hud-tag accent-orange">02 · VLM-SFD · RA-L '26</span>
+                <button class="video-toggle-btn" id="vlmsfd-play-btn" type="button">▶ PLAY</button>
+              </div>
+            </div>
+            <div class="proof-body">
+              <div class="proof-title-row">
+                <h3 data-zh="双臂协同精细操作">Dual-Arm Cooperative Manipulation</h3>
+                <a class="inline-link" href="https://sites.google.com/view/vlm-sfd/" target="_blank" rel="noopener" data-zh="主页 ↗">Site ↗</a>
+              </div>
+              <p data-zh="VLM-SFD：VLM 引导孪生流扩散策略，双 Franka 机械臂实时协同完成倒水、拉抽屉与打包。">VLM-guided Siamese flow diffusion coordinating dual Franka arms across pouring, drawer pulling, and packing.</p>
+            </div>
+          </article>
+
+          <article class="proof-card" data-layers="s2">
+            <div class="proof-media">
+              <video id="pepa-video" poster="field/media/pepa-charge.webp" muted loop playsinline preload="metadata" aria-label="PEPA persistently autonomous embodied robot dog">
+                <source src="field/media/pepa-charge.mp4" type="video/mp4">
+              </video>
+              <div class="media-hud-top">
+                <span class="hud-tag accent-orange">02 · PEPA</span>
+                <button class="video-toggle-btn" id="pepa-play-btn" type="button">▶ PLAY</button>
+              </div>
+              <div class="media-hud-bottom">
+                <div class="media-switch" role="group" aria-label="Switch PEPA real-world demo">
+                  <button type="button" class="media-sw-btn active" data-video-src="field/media/pepa-charge.mp4" data-video-poster="field/media/pepa-charge.webp" data-zh="自主回充">Docking</button>
+                  <button type="button" class="media-sw-btn" data-video-src="field/media/pepa-elevator.mp4" data-video-poster="field/media/pepa-elevator.webp" data-zh="乘电梯">Elevator</button>
+                </div>
+              </div>
+            </div>
+            <div class="proof-body">
+              <div class="proof-title-row">
+                <h3 data-zh="具身持久自主智能体">Persistently Autonomous Embodied Agent</h3>
+                <a class="inline-link" href="https://sites.google.com/view/pepa-persistent/" target="_blank" rel="noopener" data-zh="视频 ↗">Videos ↗</a>
+              </div>
+              <p data-zh="PEPA：融合人格驱动与自保机制的轮足臂机器人，实现自主按电梯跨楼层与低电量自动回充。">Personality-driven wheeled quadruped with arm performing autonomous elevator riding and self-preserving recharging.</p>
+            </div>
+          </article>
+
+          <article class="proof-card" data-layers="s2">
+            <div class="proof-media">
+              <video id="atdrone-video" poster="field/media/atdrone.webp" muted loop playsinline preload="metadata" aria-label="AT-Drone real-world Jetson Nano multi-drone pursuit">
+                <source src="field/media/atdrone.mp4" type="video/mp4">
+              </video>
+              <div class="media-hud-top">
+                <span class="hud-tag accent-orange">02 · AT-DRONE · JETSON</span>
+                <button class="video-toggle-btn" id="atdrone-play-btn" type="button">▶ PLAY</button>
+              </div>
+            </div>
+            <div class="proof-body">
+              <div class="proof-title-row">
+                <h3 data-zh="多无人机自适应组队基准">Adaptive Multi-Drone Pursuit</h3>
+                <a class="inline-link" href="https://sites.google.com/view/at-drone" target="_blank" rel="noopener" data-zh="主页 ↗">Site ↗</a>
+              </div>
+              <p data-zh="AT-Drone：部署于 Jetson Nano 机载端的多无人机自适应追捕评测基准，验证未知队友实时合围。">Onboard Jetson Nano multi-drone deployment benchmarking adaptive teaming with unseen drone partners.</p>
             </div>
           </article>
 
@@ -561,6 +670,7 @@
               <p class="pub-tldr" data-zh="打通上海 AI Lab 与交大四节点跨机构协同有机合成与表征的自主实验室网络。">Governed cross-institution network of physically intelligent autonomous labs.</p>
             </div>
             <div class="pub-actions">
+              <a class="pub-btn" href="https://mp.weixin.qq.com/s/ocdVPHpn0TReHkQMpQblig" target="_blank" rel="noopener" data-zh="书生·天枢 ↗">LabOS ↗</a>
               <a class="pub-btn" href="https://doi.org/10.13140/RG.2.2.27446.05440" target="_blank" rel="noopener">DOI ↗</a>
             </div>
           </article>
@@ -598,12 +708,43 @@
             <div>
               <div class="pub-title-line">
                 <h4>VLM-SFD: VLM-Assisted Siamese Flow Diffusion for Dual-Arm Manipulation</h4>
-                <span class="pub-role-tag" data-zh="共同作者">Co-Author</span>
+                <span class="pub-role-tag" data-zh="通讯作者">Corresponding</span>
               </div>
               <p class="pub-tldr" data-zh="视觉语言模型引导孪生流扩散策略，实现精细双臂协同操作。">VLM-guided Siamese flow diffusion for coordinated two-arm manipulation.</p>
             </div>
             <div class="pub-actions">
               <a class="pub-btn" href="https://arxiv.org/abs/2506.13428" target="_blank" rel="noopener">arXiv ↗</a>
+              <a class="pub-btn" href="https://sites.google.com/view/vlm-sfd/" target="_blank" rel="noopener" data-zh="视频 ↗">Videos ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-row" data-layers="s2">
+            <span class="venue-badge orange">arXiv '26</span>
+            <div>
+              <div class="pub-title-line">
+                <h4>PEPA: A Persistently Autonomous Embodied Agent with Personalities</h4>
+                <span class="pub-role-tag" data-zh="共同作者">Co-Author</span>
+              </div>
+              <p class="pub-tldr" data-zh="赋予具身机器人人格驱动与自保奖励，实现跨楼层自主乘梯、爬梯与低电量回充。">Endows embodied robots with lifelong personality goals and self-preserving autonomy across elevators, stairs, and recharging.</p>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://arxiv.org/abs/2603.00117" target="_blank" rel="noopener">arXiv ↗</a>
+              <a class="pub-btn" href="https://sites.google.com/view/pepa-persistent/" target="_blank" rel="noopener" data-zh="视频 ↗">Videos ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-row" data-layers="s2">
+            <span class="venue-badge orange">arXiv '25</span>
+            <div>
+              <div class="pub-title-line">
+                <h4>AT-Drone: Benchmarking Adaptive Teaming in Multi-Drone Pursuit</h4>
+                <span class="pub-role-tag" data-zh="第一作者">First Author</span>
+              </div>
+              <p class="pub-tldr" data-zh="构建面向未知队友与动态规模的多无人机自适应组队评测基准并完成 Jetson Nano 真机部署。">Adaptive multi-drone teaming benchmark with real-world onboard Jetson Nano validation.</p>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://arxiv.org/abs/2502.09762" target="_blank" rel="noopener">arXiv ↗</a>
+              <a class="pub-btn" href="https://sites.google.com/view/at-drone" target="_blank" rel="noopener" data-zh="视频 ↗">Videos ↗</a>
             </div>
           </article>
 
