@@ -265,15 +265,24 @@ progress,
     flex: none;
   }
 
-  /* Light/Paper mode: show Moon icon ("Dark") */
+  /* Default / System (Auto) mode: show Auto icon */
+  .theme-svg-auto { display: block; }
   .theme-svg-sun { display: none; }
-  .theme-svg-moon { display: block; }
+  .theme-svg-moon { display: none; }
 }
 
-/* Dark mode: show Sun icon ("Paper") */
-html[data-theme="dark"] #light-toggle.unified-theme-btn {
-  .theme-svg-sun { display: block; }
+/* Manual Dark mode: show Moon icon ("Dark") */
+html[data-theme-setting="dark"] #light-toggle.unified-theme-btn {
+  .theme-svg-auto { display: none; }
+  .theme-svg-moon { display: block; }
+  .theme-svg-sun { display: none; }
+}
+
+/* Manual Light/Paper mode: show Sun icon ("Paper") */
+html[data-theme-setting="light"] #light-toggle.unified-theme-btn {
+  .theme-svg-auto { display: none; }
   .theme-svg-moon { display: none; }
+  .theme-svg-sun { display: block; }
 }
 
 /* Editorial Page Titles across all subpages */

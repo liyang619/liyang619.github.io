@@ -329,32 +329,67 @@
   });
 
   // ========================================================================
-  // 3. Dual Theme & Bilingual Engine
+  // 3. Dual Theme (Follow System + Manual Dark/Paper) & Bilingual Engine
   // ========================================================================
   const themeBtn = byId('theme-toggle');
   const themeLabel = byId('theme-label');
   const themeIcon = byId('theme-icon');
   const sunSvg = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>';
   const moonSvg = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+  const autoSvg = '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/>';
+  const colorSchemeMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  let themeMode = 'system'; // 'system' | 'dark' | 'paper'
 
-  function applyTheme(theme) {
-    html.dataset.theme = theme;
-    const isPaper = theme === 'paper';
-    themeIcon.innerHTML = isPaper ? moonSvg : sunSvg;
-    themeLabel.textContent = isPaper ? (isZh() ? '暗黑' : 'Dark') : (isZh() ? '暖白' : 'Paper');
+  function resolveTheme(mode) {
+    if (mode === 'dark' || mode === 'paper') return mode;
+    return (colorSchemeMQ && !colorSchemeMQ.matches) ? 'paper' : 'dark';
+  }
+
+  function applyThemeMode(mode) {
+    themeMode = (mode === 'dark' || mode === 'paper' || mode === 'system') ? mode : 'system';
+    const resolved = resolveTheme(themeMode);
+    html.dataset.theme = resolved;
+    html.dataset.themeMode = themeMode;
+    if (themeMode === 'system') {
+      themeIcon.innerHTML = autoSvg;
+      themeLabel.textContent = isZh() ? '跟随系统' : 'Auto';
+      themeBtn.title = isZh() ? '当前：跟随系统主题（点击切换手动暗黑）' : 'Theme: System (click for Dark)';
+    } else if (themeMode === 'dark') {
+      themeIcon.innerHTML = moonSvg;
+      themeLabel.textContent = isZh() ? '暗黑' : 'Dark';
+      themeBtn.title = isZh() ? '当前：手动暗黑（点击切换暖白）' : 'Theme: Dark (click for Paper)';
+    } else {
+      themeIcon.innerHTML = sunSvg;
+      themeLabel.textContent = isZh() ? '暖白' : 'Paper';
+      themeBtn.title = isZh() ? '当前：手动暖白（点击切回跟随系统）' : 'Theme: Paper (click for System)';
+    }
     try {
-      localStorage.setItem('physicalma-theme', theme);
-      localStorage.setItem('theme', isPaper ? 'light' : 'dark');
+      localStorage.setItem('physicalma-theme-mode', themeMode);
+      localStorage.setItem('physicalma-theme', resolved);
+      localStorage.setItem('theme', themeMode === 'system' ? 'system' : (themeMode === 'paper' ? 'light' : 'dark'));
     } catch (_) {}
   }
 
   themeBtn.addEventListener('click', () => {
-    const next = html.dataset.theme === 'paper' ? 'dark' : 'paper';
-    applyTheme(next);
-    showToast(isZh()
-      ? (next === 'paper' ? '已切换至暖白纸感主题' : '已切换至暗黑遥测主题')
-      : (next === 'paper' ? 'Switched to Editorial Paper' : 'Switched to Obsidian Telemetry'));
+    const next = themeMode === 'system' ? 'dark' : (themeMode === 'dark' ? 'paper' : 'system');
+    applyThemeMode(next);
+    const resolved = resolveTheme(next);
+    if (next === 'system') {
+      showToast(isZh()
+        ? `已设为跟随系统（当前：${resolved === 'paper' ? '暖白' : '暗黑'}）`
+        : `Theme: Follow System (${resolved === 'paper' ? 'Paper' : 'Dark'})`);
+    } else if (next === 'dark') {
+      showToast(isZh() ? '已手动切换至暗黑主题' : 'Manual theme: Obsidian Dark');
+    } else {
+      showToast(isZh() ? '已手动切换至暖白纸感主题' : 'Manual theme: Editorial Paper');
+    }
   });
+
+  if (colorSchemeMQ) {
+    const onSchemeChange = () => { if (themeMode === 'system') applyThemeMode('system'); };
+    if (colorSchemeMQ.addEventListener) colorSchemeMQ.addEventListener('change', onSchemeChange);
+    else if (colorSchemeMQ.addListener) colorSchemeMQ.addListener(onSchemeChange);
+  }
 
   const langBtn = byId('lang-toggle');
   const translatables = Array.from(document.querySelectorAll('[data-zh]'));
@@ -367,7 +402,7 @@
       if (el.id === 'theme-label') return;
       el.innerHTML = zh ? el.dataset.zh : el.dataset.enHtml;
     });
-    applyTheme(html.dataset.theme || 'dark');
+    applyThemeMode(themeMode);
     renderJourney();
     syncVideoLabels();
     byId('cmd-input').placeholder = zh
@@ -412,7 +447,7 @@
   function syncVideoLabels() {
     videoControllers.forEach((fn) => fn());
   }
-  document.querySelectorAll('.proof-card').forEach((card) => {
+  document.querySelectorAll('.proof-card, .flagship-card').forEach((card) => {
     const vid = card.querySelector('video');
     const btn = card.querySelector('.video-toggle-btn');
     if (!vid || !btn) return;
@@ -450,7 +485,7 @@
 
   const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
   const pubRows = Array.from(document.querySelectorAll('.pub-row'));
-  const proofCards = Array.from(document.querySelectorAll('.proof-card'));
+  const proofCards = Array.from(document.querySelectorAll('.proof-card, .flagship-card'));
 
   function filterPublications(layer) {
     filterPills.forEach((p) => p.classList.toggle('active', p.dataset.filter === layer));
@@ -526,7 +561,8 @@
       cmds.push({ group: zh ? '快捷操作' : 'Actions', label: zh ? '全屏查看研究路线图' : 'Expand Research Roadmap', meta: 'LIGHTBOX', run: openLightbox });
     }
     cmds.push(
-      { group: zh ? '快捷操作' : 'Actions', label: zh ? '切换主题（暗黑 ↔ 暖白）' : 'Toggle Theme (Dark ↔ Paper)', meta: 'THEME', run: () => themeBtn.click() },
+      { group: zh ? '快捷操作' : 'Actions', label: zh ? '切换主题（跟随系统 → 暗黑 → 暖白）' : 'Cycle Theme (Auto → Dark → Paper)', meta: 'THEME', run: () => themeBtn.click() },
+      { group: zh ? '快捷操作' : 'Actions', label: zh ? '主题：跟随系统自动切换' : 'Theme: Follow System (Auto)', meta: 'AUTO', run: () => { applyThemeMode('system'); showToast(zh ? '主题已设为跟随系统' : 'Theme: Follow System'); } },
       { group: zh ? '快捷操作' : 'Actions', label: zh ? '切换语言 (EN / 中文)' : 'Toggle Language (EN / 中文)', meta: 'LANG', run: () => langBtn.click() },
       { group: zh ? '快捷操作' : 'Actions', label: zh ? '复制实验室申请邮箱 (outlook dot com)' : 'Copy Lab Application Email (outlook dot com)', meta: 'COPY', run: () => copyText(labEmail()) },
       { group: zh ? '快捷操作' : 'Actions', label: zh ? '复制交大学术邮箱 (sjtu dot edu dot cn)' : 'Copy SJTU Academic Email (sjtu dot edu dot cn)', meta: 'COPY', run: () => copyText(sjtuEmail()) },
@@ -586,13 +622,20 @@
     else if (e.key === 'Enter' && visibleCmds[selectedIdx]) { e.preventDefault(); const c = visibleCmds[selectedIdx]; closeCmd(); c.run(); }
   });
 
-  // Init
+  // Init (default: follow system theme unless user chose manual dark/paper)
   try {
-    const savedTheme = localStorage.getItem('physicalma-theme');
-    applyTheme(savedTheme === 'paper' || savedTheme === 'dark' ? savedTheme : 'dark');
+    const savedMode = localStorage.getItem('physicalma-theme-mode');
+    const jekyllTheme = localStorage.getItem('theme');
+    let initMode = 'system';
+    if (savedMode === 'system' || savedMode === 'dark' || savedMode === 'paper') {
+      initMode = savedMode;
+    } else if (jekyllTheme === 'dark' || jekyllTheme === 'light' || jekyllTheme === 'system') {
+      initMode = jekyllTheme === 'light' ? 'paper' : jekyllTheme;
+    }
+    applyThemeMode(initMode);
     if (localStorage.getItem('physicalma-lang') === 'zh') applyLang(true);
     else renderJourney();
   } catch (_) {
-    applyTheme('dark'); renderJourney();
+    applyThemeMode('system'); renderJourney();
   }
 })();

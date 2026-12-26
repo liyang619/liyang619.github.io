@@ -942,6 +942,142 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .news-grid a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
 .news-grid a:hover { color: var(--blue); text-decoration-color: var(--blue); }
 
+/* Flagship System Spotlight Banner (Sage·LabOS / 书生·天枢) */
+.flagship-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--emerald-border);
+  background: linear-gradient(135deg, var(--bg-card), var(--bg-elevated));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-md);
+  transition: border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+.flagship-card:hover { border-color: var(--emerald); }
+.flagship-card.dimmed { opacity: 0.34; }
+
+.flagship-media {
+  position: relative;
+  width: 100%;
+  min-height: 260px;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+.flagship-media video,
+.flagship-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.flagship-body {
+  padding: clamp(18px, 2.2vw, 26px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.flagship-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+
+.flagship-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.flagship-sub {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.flagship-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.58;
+}
+
+.flagship-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.flagship-metric {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  background: var(--bg-inset);
+}
+
+.flagship-metric strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--emerald);
+  letter-spacing: -0.01em;
+}
+
+.flagship-metric span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.flagship-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.flagship-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  transition: all 0.16s ease;
+}
+.flagship-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+.flagship-btn.primary {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-border);
+  color: var(--emerald);
+}
+.flagship-btn.primary:hover {
+  background: var(--emerald);
+  color: #061410;
+}
+
 /* Symmetrical 3-Column Visual Highlights inside Unified Selected Work */
 .proof-trio {
   display: grid;
@@ -1493,7 +1629,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (max-width: 980px) {
   .profile-grid { grid-template-columns: minmax(0, 1fr); }
   .portrait-card { max-width: 280px; }
-  .stage-strip, .proof-trio, .join-banner, .scholar-pair { grid-template-columns: minmax(0, 1fr); }
+  .stage-strip, .proof-trio, .flagship-card, .join-banner, .scholar-pair { grid-template-columns: minmax(0, 1fr); }
   .career-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .career-edu-flow, .career-work-flow {
     flex-direction: column;

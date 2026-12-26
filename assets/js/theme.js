@@ -1,20 +1,29 @@
 // Has to be in the head tag, otherwise a flicker effect will occur.
 
-// Toggle cleanly between dark (Obsidian Telemetry) and light (Editorial Paper)
+// Cycle cleanly between System (Auto) -> Dark -> Paper (Light) -> System
 let toggleThemeSetting = () => {
-  let current = determineComputedTheme();
-  setThemeSetting(current === "dark" ? "light" : "dark");
+  let setting = determineThemeSetting();
+  if (setting === "system") setThemeSetting("dark");
+  else if (setting === "dark") setThemeSetting("light");
+  else setThemeSetting("system");
 };
 
-let syncThemeLabel = (theme) => {
+let syncThemeLabel = (themeSetting) => {
   const labelEl = document.getElementById("unified-theme-label");
-  if (labelEl) labelEl.textContent = theme === "dark" ? "Paper" : "Dark";
+  if (!labelEl) return;
+  if (themeSetting === "dark") labelEl.textContent = "Dark";
+  else if (themeSetting === "light") labelEl.textContent = "Paper";
+  else labelEl.textContent = "Auto";
 };
 
-// Change the theme setting and apply the theme, syncing with homepage storage key.
+// Change the theme setting and apply the theme, syncing with homepage storage keys.
 let setThemeSetting = (themeSetting) => {
   localStorage.setItem("theme", themeSetting);
-  localStorage.setItem("physicalma-theme", themeSetting === "light" ? "paper" : "dark");
+  localStorage.setItem("physicalma-theme-mode", themeSetting === "light" ? "paper" : themeSetting);
+  let resolved = themeSetting === "system"
+    ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "paper")
+    : (themeSetting === "light" ? "paper" : "dark");
+  localStorage.setItem("physicalma-theme", resolved);
 
   document.documentElement.setAttribute("data-theme-setting", themeSetting);
 
@@ -51,7 +60,7 @@ let applyTheme = () => {
   }
 
   document.documentElement.setAttribute("data-theme", theme);
-  syncThemeLabel(theme);
+  syncThemeLabel(determineThemeSetting());
 
   // Add class to tables.
   let tables = document.getElementsByTagName("table");
@@ -202,13 +211,15 @@ let transTheme = () => {
   }, 500);
 };
 
-// Default to "dark" (Obsidian Telemetry) to match the homepage, while respecting saved preference.
+// Default to "system" (follow OS dark/light), while syncing with homepage manual override.
 let determineThemeSetting = () => {
-  const hp = localStorage.getItem("physicalma-theme");
+  const hpMode = localStorage.getItem("physicalma-theme-mode");
   let themeSetting = localStorage.getItem("theme");
-  if (!themeSetting && hp) themeSetting = hp === "paper" ? "light" : "dark";
+  if (hpMode === "system" || hpMode === "dark" || hpMode === "paper") {
+    themeSetting = hpMode === "paper" ? "light" : hpMode;
+  }
   if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
-    themeSetting = "dark";
+    themeSetting = "system";
   }
   return themeSetting;
 };
@@ -234,7 +245,7 @@ let initTheme = () => {
 
   // Sync button label & attach click listener once header is in DOM.
   document.addEventListener("DOMContentLoaded", function () {
-    syncThemeLabel(determineComputedTheme());
+    syncThemeLabel(determineThemeSetting());
     const mode_toggle = document.getElementById("light-toggle");
     if (mode_toggle) {
       mode_toggle.addEventListener("click", function () {

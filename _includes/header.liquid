@@ -65,10 +65,11 @@
           </li>
           {% if site.enable_darkmode %}
             <li class="nav-item">
-              <button id="light-toggle" class="unified-theme-btn" type="button" title="Toggle Obsidian Dark / Editorial Paper theme">
-                <svg class="theme-svg theme-svg-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+              <button id="light-toggle" class="unified-theme-btn" type="button" title="Cycle Theme: System (Auto) → Dark → Paper">
+                <svg class="theme-svg theme-svg-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
                 <svg class="theme-svg theme-svg-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-                <span id="unified-theme-label">Paper</span>
+                <svg class="theme-svg theme-svg-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+                <span id="unified-theme-label">Auto</span>
               </button>
             </li>
           {% endif %}
