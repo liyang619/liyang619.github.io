@@ -429,6 +429,23 @@
     card.addEventListener('mouseenter', () => {
       if (vid.paused) vid.play().then(syncLabel).catch(() => {});
     });
+    const swBtns = Array.from(card.querySelectorAll('.media-sw-btn'));
+    swBtns.forEach((sw) => {
+      sw.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (sw.classList.contains('active')) return;
+        swBtns.forEach((b) => b.classList.remove('active'));
+        sw.classList.add('active');
+        const nextSrc = sw.dataset.videoSrc;
+        const nextPoster = sw.dataset.videoPoster;
+        if (nextPoster) vid.poster = nextPoster;
+        const srcEl = vid.querySelector('source');
+        if (srcEl && nextSrc) srcEl.src = nextSrc;
+        else if (nextSrc) vid.src = nextSrc;
+        vid.load();
+        vid.play().then(syncLabel).catch(syncLabel);
+      });
+    });
   });
 
   const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
