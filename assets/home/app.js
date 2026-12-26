@@ -27,7 +27,7 @@
   //    Visual motifs tied directly to Yang Li's research:
   //    - Drifting physical potential/value contours (continuous state space)
   //    - Multi-agent steering trajectories with smooth fading motion ribbons
-  //    - Dynamic 3-body Hypergraph simplices (HOLA-Drone)
+  //    - Dynamic 3-body Hypergraph simplices (HOLA)
   //    - Dashed CBF safety clearance rings when physical agents approach
   //    - Subtle click wave ripple & polite cursor flanking response
   // ========================================================================
