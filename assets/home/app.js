@@ -369,7 +369,7 @@
     });
     applyTheme(html.dataset.theme || 'dark');
     renderJourney();
-    if (typeof syncHolaLabel === 'function') syncHolaLabel();
+    syncVideoLabels();
     byId('cmd-input').placeholder = zh
       ? '搜索论文、放大路线图、切换主题、复制邮箱…'
       : 'Search papers, expand roadmap, toggle theme…';
@@ -408,26 +408,28 @@
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
   if (lightbox) lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
 
-  const holaVideo = byId('hola-video');
-  const holaPlayBtn = byId('hola-play-btn');
-  let syncHolaLabel = null;
-  if (holaVideo && holaPlayBtn) {
-    syncHolaLabel = () => {
-      holaPlayBtn.textContent = holaVideo.paused
+  const videoControllers = [];
+  function syncVideoLabels() {
+    videoControllers.forEach((fn) => fn());
+  }
+  document.querySelectorAll('.proof-card').forEach((card) => {
+    const vid = card.querySelector('video');
+    const btn = card.querySelector('.video-toggle-btn');
+    if (!vid || !btn) return;
+    const syncLabel = () => {
+      btn.textContent = vid.paused
         ? (isZh() ? '▶ 播放' : '▶ PLAY')
         : (isZh() ? '❚❚ 暂停' : '❚❚ PAUSE');
     };
-    holaPlayBtn.addEventListener('click', () => {
-      if (holaVideo.paused) holaVideo.play().then(syncHolaLabel).catch(() => {});
-      else { holaVideo.pause(); syncHolaLabel(); }
+    videoControllers.push(syncLabel);
+    btn.addEventListener('click', () => {
+      if (vid.paused) vid.play().then(syncLabel).catch(() => {});
+      else { vid.pause(); syncLabel(); }
     });
-    const holaCard = holaVideo.closest('.proof-card');
-    if (holaCard) {
-      holaCard.addEventListener('mouseenter', () => {
-        if (holaVideo.paused) holaVideo.play().then(syncHolaLabel).catch(() => {});
-      });
-    }
-  }
+    card.addEventListener('mouseenter', () => {
+      if (vid.paused) vid.play().then(syncLabel).catch(() => {});
+    });
+  });
 
   const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
   const pubRows = Array.from(document.querySelectorAll('.pub-row'));

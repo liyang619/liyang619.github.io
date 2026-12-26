@@ -942,11 +942,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .news-grid a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
 .news-grid a:hover { color: var(--blue); text-decoration-color: var(--blue); }
 
-/* Symmetrical 2-Column Visual Highlights inside Unified Selected Work */
+/* Symmetrical 3-Column Visual Highlights inside Unified Selected Work */
 .proof-trio {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
   margin-bottom: 18px;
 }
 
@@ -974,7 +974,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .proof-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   background: var(--bg-inset);
   overflow: hidden;
 }
