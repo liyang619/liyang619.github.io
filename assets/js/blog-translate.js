@@ -167,6 +167,18 @@
       deckBtn.textContent = lang === 'en' ? '中文' : 'EN';
     }
 
+    if (mdRoot) {
+      mdRoot.querySelectorAll('[data-alt-en], [data-aria-en]').forEach(function (el) {
+        var isImage = el.hasAttribute('data-alt-en');
+        var attr = isImage ? 'alt' : 'aria-label';
+        var key = isImage ? 'data-alt-' : 'data-aria-';
+        if (!el.hasAttribute(key + 'zh')) el.setAttribute(key + 'zh', el.getAttribute(attr) || '');
+        el.setAttribute(attr, el.getAttribute(key + lang));
+      });
+      var team = mdRoot.querySelector('.paper-team[lang]');
+      if (team) team.lang = htmlEl.lang;
+    }
+
     // Swap any explicit [data-en] / [data-zh] UI elements
     var uiEls = document.querySelectorAll('[data-en], [data-zh]');
     for (var j = 0; j < uiEls.length; j++) {
@@ -515,7 +527,7 @@
   function loadSidecarOnce() {
     if (sidecarLoaded || !sidecarUrl) return Promise.resolve(sidecarData);
     sidecarLoaded = true;
-    return fetch(sidecarUrl, { cache: 'default' })
+    return fetch(sidecarUrl, { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (data && typeof data === 'object') sidecarData = data;
@@ -728,7 +740,13 @@
       shareBtn.addEventListener('click', function () {
         try {
           var u = new URL(window.location.href);
-          u.searchParams.set('lang', currentLang === 'en' ? 'en' : 'zh');
+          var sharePage = mdRoot && mdRoot.querySelector('[data-share-en]');
+          if (currentLang === 'en' && sharePage && u.protocol === 'https:') {
+            u.pathname = sharePage.getAttribute('data-share-en');
+            u.searchParams.delete('lang');
+          } else {
+            u.searchParams.set('lang', currentLang === 'en' ? 'en' : 'zh');
+          }
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(u.toString()).then(function () {
               var old = shareBtn.textContent;
