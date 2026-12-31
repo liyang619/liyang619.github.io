@@ -4,7 +4,7 @@ title: "11 亿种配方之外， 自主实验室如何走向开放式发现"
 date: 2026-12-31
 description: "从五元到八元合金，过去做过的实验还能帮上什么忙？从约 2000 次真实实验说起，聊聊自进化材料发现策略 SEMD 和物理智能体框架 PAH。"
 tags: [self-driving-lab, AI4Science, embodied-ai]
-permalink: /open-discovery/
+permalink: /SEMD
 _styles: |
   body > header { z-index: 1030; }
   #bg-field { opacity: .35; }
