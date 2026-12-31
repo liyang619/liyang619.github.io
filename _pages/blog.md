@@ -29,9 +29,9 @@ pagination:
   </div>
 {% else %}
   <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
+    <h1 class="post-title" data-en="Blogs" data-zh="博客">{{ page.title }}</h1>
     {% if page.description %}
-      <p class="post-description">{{ page.description }}</p>
+      <p class="post-description" data-en="{{ page.description | escape }}" data-zh="关于世界模型、具身智能与自主实验室的技术长文、教程与研究随笔。">{{ page.description }}</p>
     {% endif %}
   </header>
 {% endif %}
@@ -127,17 +127,17 @@ pagination:
 {% endif %}
         <h3>
         {% if post.redirect == blank %}
-          <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <a class="post-title" href="{{ post.url | relative_url }}"{% if post.title_en %} data-en="{{ post.title_en | escape }}" data-zh="{{ post.title | escape }}"{% endif %}>{{ post.title }}</a>
         {% elsif post.redirect contains '://' %}
-          <a class="post-title" href="{{ post.redirect }}" target="_blank">{{ post.title }}</a>
+          <a class="post-title" href="{{ post.redirect }}" target="_blank"{% if post.title_en %} data-en="{{ post.title_en | escape }}" data-zh="{{ post.title | escape }}"{% endif %}>{{ post.title }}</a>
           <svg width="2rem" height="2rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
             <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
         {% else %}
-          <a class="post-title" href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
+          <a class="post-title" href="{{ post.redirect | relative_url }}"{% if post.title_en %} data-en="{{ post.title_en | escape }}" data-zh="{{ post.title | escape }}"{% endif %}>{{ post.title }}</a>
         {% endif %}
       </h3>
-      <p>{{ post.description }}</p>
+      <p{% if post.description_en %} data-en="{{ post.description_en | escape }}" data-zh="{{ post.description | escape }}"{% endif %}>{{ post.description }}</p>
       <p class="post-meta">
         {{ read_time }} min read &nbsp; &middot; &nbsp;
         {{ post.date | date: '%B %d, %Y' }}
@@ -192,3 +192,4 @@ pagination:
 {% endif %}
 
 </div>
+<script defer src="{{ '/assets/js/blog-translate.js' | relative_url | bust_file_cache }}"></script>

@@ -131,7 +131,7 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 
 # blog_name: al-folio # blog_name will be displayed in your blog page
 # blog_description: a simple whitespace theme for academics
-# permalink: /blog/:year/:title/
+permalink: /blog/:title/
 # lsi: false # produce an index for related posts
 
 pagination:
@@ -276,7 +276,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt", "assets/js/search/*.js", "assets/home/app.js"]
+  exclude: ["robots.txt", "assets/js/search/*.js", "assets/home/app.js", "assets/js/blog-translate.js", "assets/blog/i18n/*.json"]
   uglifier_args:
     harmony: true
 
@@ -295,7 +295,7 @@ jekyll-archives:
     tag: "/blog/tag/:name/"
     category: "/blog/category/:name/"
 
-display_tags: ["world-model", "embodied-ai", "robotics", "reinforcement-learning", "video-generation"] # these tags will be displayed on the front page of your blog
+display_tags: ["self-driving-lab", "AI4Science", "embodied-ai", "world-model", "robotics", "reinforcement-learning"] # these tags will be displayed on the front page of your blog
 display_categories: [] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------

@@ -1,10 +1,13 @@
 ---
 layout: post
 title: "World Model：从强化学习到具身智能的完整入门"
+title_en: "World Models: A Complete Guide from Reinforcement Learning to Embodied AI"
 date: 2026-05-08
 description: "一篇面向初学者和新入门研究者的 world model 入门教程：从基本概念、技术路线、数据集、代码实践到机器人落地。"
+description_en: "An introductory tutorial on world models for researchers and newcomers—covering core concepts, technical paradigms, datasets, code practice, and real-world robotics."
 tags: [world-model, embodied-ai]
-permalink: /wm-tutorial/
+permalink: /blog/wm-tutorial/
+short_name: wm-tutorial
 giscus_comments: true
 ---
 

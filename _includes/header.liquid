@@ -34,7 +34,7 @@
       {% endif %}
 
       {% assign is_blog_active = false %}
-      {% if page.url contains '/blog/' or page.url contains '/wm-tutorial/' %}
+      {% if page.url contains '/blog/' %}
         {% assign is_blog_active = true %}
       {% elsif page.layout == 'post' and page.collection != 'news' %}
         {% assign is_blog_active = true %}
@@ -63,6 +63,11 @@
           <li class="nav-item">
             <a class="nav-link recruiting-nav" href="{{ '/#join-us' | relative_url }}">● Recruiting</a>
           </li>
+          {% if is_blog_active %}
+            <li class="nav-item">
+              <button id="blog-nav-lang-toggle" class="unified-lang-btn" type="button" title="Auto-translate to English">EN</button>
+            </li>
+          {% endif %}
           {% if site.enable_darkmode %}
             <li class="nav-item">
               <button id="light-toggle" class="unified-theme-btn" type="button" title="Cycle Theme: System (Auto) → Dark → Paper">

@@ -1,11 +1,14 @@
 ---
 layout: none
 title: "Embodied AI and Autonomous Laboratories Tutorial"
+title_en: "Embodied AI and Autonomous Laboratories Tutorial"
 date: 2026-07-18
 description: "A tutorial on embodied AI for self-driving laboratories, covering the motivation and current state of autonomous labs, the core embodied intelligence capabilities required for autonomous experimentation, and future directions for scientific discovery."
+description_en: "A tutorial on embodied AI for self-driving laboratories, covering the motivation and current state of autonomous labs, the core embodied intelligence capabilities required for autonomous experimentation, and future directions for scientific discovery."
 tags: [embodied-ai, world-model, self-driving-lab, tutorial]
 categories: [tutorials]
-permalink: /eai-sdl/
+permalink: /blog/eai-sdl/
+short_name: eai-sdl
 ---
 
 <!DOCTYPE html>
@@ -177,10 +180,24 @@ img,svg{max-width:100%;max-height:100%;}
 .divider .ditem p{font-family:var(--f-cjk);font-size:21px;color:var(--char);line-height:1.45;margin-top:5px;}
 .navhint{position:fixed;left:24px;bottom:14px;z-index:1000;font-family:var(--f-mono);font-size:13px;color:var(--blue);opacity:.5;}
 .progress{position:fixed;left:0;bottom:0;height:4px;background:var(--blue);z-index:1000;transition:width .35s var(--ease);}
+#blog-lang-float{position:fixed;top:14px;left:18px;z-index:1200;display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid #cdd6e4;box-shadow:0 4px 16px rgba(0,48,111,.12);font-family:var(--f-sans);font-size:12.5px;color:#1e2733;opacity:.72;transition:opacity .18s ease;}
+#blog-lang-float:hover{opacity:1;}
+#blog-lang-float a{color:#003F98;text-decoration:none;font-weight:600;}
+#blog-lang-float a:hover{text-decoration:underline;}
+#blog-lang-float .sep{width:1px;height:14px;background:#cdd6e4;}
+#deck-lang-btn{border:1px solid #003F98;background:#003F98;color:#fff;border-radius:999px;padding:3px 10px;font-family:var(--f-mono);font-size:11.5px;font-weight:600;cursor:pointer;}
+#deck-lang-btn:hover{background:#00306f;}
+#blog-lang-float #blog-tr-status{font-family:var(--f-mono);font-size:11px;color:#6b7684;}
 @media (prefers-reduced-motion:reduce){.reveal{transition-duration:.01ms;transform:none;opacity:1;}.slide{transition-duration:.01ms;}}
 </style>
 </head>
-<body class="">
+<body class="" data-blog-translate="deck">
+<div id="blog-lang-float" data-no-translate="true">
+  <a href="/blog/" data-en="← Blogs" data-zh="← 博客">← Blogs</a>
+  <span class="sep"></span>
+  <button type="button" id="deck-lang-btn" title="Auto-translate slides to English">EN</button>
+  <span id="blog-tr-status" data-state="idle"></span>
+</div>
 <div class="deck-viewport"><main class="deck-stage" id="stage">
 
 <!-- 1 · 封面 -->
@@ -1117,6 +1134,6 @@ class Deck{
 }
 new Deck();
 </script>
-
+<script defer src="/assets/js/blog-translate.js"></script>
 
 </body></html>

@@ -13,9 +13,20 @@ layout: default
 {% endif %}
 
 {% assign url_beginning = page.url | slice: 0, 6 %}
+{% assign url_parts = page.url | split: '/' %}
+{% assign post_slug = page.short_name | default: url_parts.last %}
 
-<div class="post">
+<div class="post"{% if page.i18n_en %} data-i18n-en="{{ page.i18n_en | relative_url }}"{% endif %}{% if page.title_en %} data-title-en="{{ page.title_en | escape }}"{% endif %}>
   <header class="post-header">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb" data-no-translate="true">
+      <a href="{{ '/' | relative_url }}" data-en="Home" data-zh="首页">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ '/blog/' | relative_url }}" data-en="Blogs" data-zh="博客">Blogs</a>
+      {% if post_slug and post_slug != '' %}
+        <span aria-hidden="true">/</span>
+        <span class="crumb-current">{{ post_slug }}</span>
+      {% endif %}
+    </nav>
     <h1 class="post-title">{{ page.title }}</h1>
     <p class="post-meta">
       Created in {{ page.date | date: '%B %d, %Y' }}
@@ -59,6 +70,14 @@ layout: default
         {% endfor %}
       {% endif %}
     </p>
+    <div class="blog-lang-bar" data-no-translate="true" role="region" aria-label="Language switcher">
+      <div class="blog-lang-seg" role="group" aria-label="Article language">
+        <button type="button" class="active" data-blog-set-lang="zh" aria-pressed="true">中文原文</button>
+        <button type="button" data-blog-set-lang="en" aria-pressed="false">English</button>
+      </div>
+      <span id="blog-tr-status" class="blog-tr-status" data-state="idle"></span>
+      <button type="button" id="blog-copy-en-link" class="blog-share-lang" data-en="Copy EN link" data-zh="复制当前语言链接">复制当前语言链接</button>
+    </div>
   </header>
 
   <article class="post-content">
@@ -98,3 +117,4 @@ layout: default
     {% include giscus.liquid %}
   {% endif %}
 </div>
+<script defer src="{{ '/assets/js/blog-translate.js' | relative_url | bust_file_cache }}"></script>
