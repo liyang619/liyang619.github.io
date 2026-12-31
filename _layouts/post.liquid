@@ -29,7 +29,11 @@ layout: default
     </nav>
     <h1 class="post-title">{{ page.title }}</h1>
     <p class="post-meta">
-      Created in {{ page.date | date: '%B %d, %Y' }}
+      {% if page.i18n_en %}
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}" data-en="{{ page.date | date: '%B %d, %Y' }}" data-zh="{{ page.date | date: '%Y 年 %-m 月 %-d 日' }}">{{ page.date | date: '%Y 年 %-m 月 %-d 日' }}</time>
+      {% else %}
+        Created in {{ page.date | date: '%B %d, %Y' }}
+      {% endif %}
       {% if page.author %}by {{ page.author }}{% endif %}
       {% if page.last_updated %}, last updated in {{ page.last_updated | date: '%B %d, %Y' }}{% endif %}
       {% if page.meta %}• {{ page.meta }}{% endif %}

@@ -1,0 +1,33 @@
+---
+layout: null
+permalink: /blog/SEMD/en/
+sitemap: false
+---
+{% assign article = site.posts | where: "short_name", "SEMD" | first %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ article.title_en | escape }}</title>
+    <meta name="description" content="{{ article.description_en | escape }}">
+    <meta property="og:title" content="{{ article.title_en | escape }}">
+    <meta property="og:description" content="{{ article.description_en | escape }}">
+    <meta property="og:image" content="{{ article.og_image }}">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://liyang.page/blog/SEMD/en/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://liyang.page/blog/SEMD/?lang=en">
+    <meta http-equiv="refresh" content="0; url=/blog/SEMD/?lang=en">
+    <script>
+      const target = new URL("/blog/SEMD/", location.origin);
+      target.search = location.search;
+      target.searchParams.set("lang", "en");
+      target.hash = location.hash;
+      location.replace(target.href);
+    </script>
+  </head>
+  <body>
+    <a href="/blog/SEMD/?lang=en">{{ article.title_en | escape }}</a>
+  </body>
+</html>
