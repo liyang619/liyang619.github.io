@@ -339,6 +339,12 @@
 
         <ul class="news-grid">
           <li>
+            <time datetime="2026-12-31">2026.12</time>
+            <span data-zh="我们的<a href='https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15015225/v1?redirectToLatest=false' target='_blank' rel='noopener'>自主催化剂发现预印本</a>已在 ChemRxiv 公开。自主实验室如何用五元合金的实验经验设计八元催化剂？<a href='/open-discovery/'>阅读博客</a> · <a href='#semd'>观看演示</a>">
+              Our <a href="https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15015225/v1?redirectToLatest=false" target="_blank" rel="noopener">ChemRxiv preprint</a> shows how a self-driving lab used five-metal alloy experiments to design eight-metal catalysts. <a href="/open-discovery/">Blog</a> · <a href="#semd">Demo</a>
+            </span>
+          </li>
+          <li>
             <time datetime="2026-12-25">2026.12</time>
             <span data-zh="<strong>Embodied Skill Bench</strong>（具身技能物理任务基准）获 <strong>ICLR 2027</strong> 接收（共同通讯作者）。">
               <a href="https://arxiv.org/abs/2610.16238" target="_blank" rel="noopener">Embodied Skill Bench</a> on evaluating embodied-skill agents on physical tasks accepted to <strong>ICLR 2027</strong> (Co-corresponding).
@@ -409,6 +415,43 @@
           </div>
           <span class="pub-count" data-zh="点击任意论文可展开一句话解读">Click any paper for 1-line TL;DR</span>
         </div>
+
+        <!-- Featured work: autonomous catalyst discovery -->
+        <article class="flagship-card" id="semd" data-layers="s3" style="scroll-margin-top: 96px;">
+          <div class="flagship-media" style="align-self: center; min-height: 0;">
+            <video id="semd-video" poster="assets/blog/open-discovery/lab.jpg" muted loop playsinline preload="metadata" aria-label="Autonomous catalyst discovery from experiment planning and sample preparation to electrochemical testing and data analysis">
+              <source src="assets/blog/open-discovery/demo.mp4" type="video/mp4">
+            </video>
+            <div class="media-hud-top">
+              <span class="hud-tag accent-emerald">03 · SEMD + PAH</span>
+              <button class="video-toggle-btn" id="semd-play-btn" type="button" aria-controls="semd-video">▶ PLAY</button>
+            </div>
+          </div>
+          <div class="flagship-body">
+            <span class="flagship-eyebrow" data-zh="代表工作 · ChemRxiv 预印本 · 共同通讯作者">CHEMRXIV PREPRINT · CO-CORR.</span>
+            <h3 class="flagship-title" data-zh="自主实验室发现八元催化剂">Autonomous Catalyst Discovery</h3>
+            <p class="flagship-sub" data-zh="从五元合金到八元合金，实验经验能迁移吗？">Can a lab use five-metal experiments to design eight-metal alloys?</p>
+            <p class="flagship-desc" data-zh="自进化材料发现策略（SEMD）根据实测结果调整搜索策略，把五元实验中发现的元素搭配规律用于六元和八元配方设计。物理智能体框架（PAH）按配方编号关联制样、测试与数据回流。">SEMD adapts its search as results come in and uses patterns from five-metal alloys to propose six- and eight-metal catalysts. The Physical Agent Harness (PAH) tracks each formulation from sample preparation to measured performance.</p>
+            <div class="flagship-metrics">
+              <div class="flagship-metric">
+                <strong data-zh="约 2000 次">~2,000</strong>
+                <span data-zh="真实实验">Experiments</span>
+              </div>
+              <div class="flagship-metric">
+                <strong>5 → 6 → 8</strong>
+                <span data-zh="合金元素数">Metals per alloy</span>
+              </div>
+              <div class="flagship-metric">
+                <strong>1,000 h</strong>
+                <span data-zh="电解槽恒流测试">Electrolyzer test</span>
+              </div>
+            </div>
+            <div class="flagship-actions">
+              <a class="flagship-btn primary" href="/open-discovery/" data-zh="博客与实验视频 ↗">Blog &amp; Videos ↗</a>
+              <a class="flagship-btn" href="https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15015225/v1?redirectToLatest=false" target="_blank" rel="noopener" data-zh="ChemRxiv 论文 ↗">ChemRxiv PDF ↗</a>
+            </div>
+          </div>
+        </article>
 
         <!-- Flagship System Spotlight: Sage·LabOS (书生·天枢) -->
         <article class="flagship-card" data-layers="s3">
@@ -573,6 +616,20 @@
         </div>
 
         <div class="pub-list" id="pub-list">
+          <article class="pub-row" data-layers="s3">
+            <span class="venue-badge emerald">Preprint '26</span>
+            <div>
+              <div class="pub-title-line">
+                <h4>Experimental knowledge transfer enables autonomous catalyst discovery across expanding chemical spaces</h4>
+                <span class="pub-role-tag" data-zh="共同通讯">Co-Corr.</span>
+              </div>
+              <p class="pub-tldr" data-zh="设计八元催化剂时，加入五元实验历史的一组与仅用文献的一组，实测最低综合过电位分别为 352 和 639 mV。">In eight-metal catalyst screening, the lowest combined overpotential was 352 mV with five-metal experimental history and 639 mV with literature alone.</p>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15015225/v1?redirectToLatest=false" target="_blank" rel="noopener">ChemRxiv ↗</a>
+              <a class="pub-btn" href="/open-discovery/" data-zh="博客 ↗">Blog ↗</a>
+            </div>
+          </article>
           <article class="pub-row" data-layers="s2">
             <span class="venue-badge orange">ICLR '27</span>
             <div>
@@ -838,6 +895,10 @@
             <span class="eyebrow" style="color: var(--violet);" data-zh="个人博客">Selected Blogs</span>
             <h3 data-zh="技术长文与教程">Essays &amp; Technical Tutorials</h3>
             <div class="blog-links">
+              <a href="/open-discovery/">
+                <span data-zh="11 亿种配方之外，自主实验室如何走向开放式发现">Beyond 1.1 Billion Formulations: Open Discovery in a Self-Driving Lab</span>
+                <span>↗</span>
+              </a>
               <a href="https://liyang.page/wm-tutorial/" target="_blank" rel="noopener">
                 <span data-zh="世界模型入门教程">World Model Tutorial</span>
                 <span>↗</span>

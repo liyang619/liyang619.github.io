@@ -23,7 +23,6 @@ _styles: |
   #markdown-content .paper-team .paper-roles, #markdown-content .paper-team .paper-institutions { display: flex; flex-wrap: wrap; gap: .1em 1.1em; font-size: .91em; margin: 0 0 .36rem; }
   #markdown-content .paper-team .paper-roles b { color: var(--global-theme-color); font-size: 1.12em; }
   #markdown-content .paper-team .paper-institutions sup { margin-right: .28em; }
-  #markdown-content .paper-team .paper-support { margin: .4rem 0 .65rem; color: var(--u-ink-secondary); font-size: .91em; }
   #markdown-content .paper-team .paper-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding-top: .6rem; border-top: 1px solid var(--global-divider-color); }
   @media (max-width: 600px) {
     #markdown-content .paper-team { padding: .85rem .9rem; font-size: .89rem; }
@@ -85,7 +84,6 @@ _styles: |
     <span><sup>4</sup>安徽大学</span>
     <span><sup>5</sup>上海交通大学</span>
   </p>
-  <p class="paper-support">AI 驱动的实验、模拟与模型训练在中国科学院机器化学家平台上开展，并得到 LEMONADE 的支持。</p>
   <div class="paper-links">
     <a href="https://github.com/LUXINGYU23/AIChemist-SEMD">核心算法与数据处理代码</a>
     <a href="/eai-sdl/">延伸阅读《具身智能与自主实验室》</a>
